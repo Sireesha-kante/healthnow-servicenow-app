@@ -2,7 +2,7 @@
     <sys_dictionary action="INSERT_OR_UPDATE" element="gender" table="x_1597707_healthno_patient">
         <active>true</active>
         <array>false</array>
-        <attributes/>
+        <attributes>edge_encryption_enabled=true</attributes>
         <audit>false</audit>
         <calculation><![CDATA[(function calculatedFieldValue(current) {
 
@@ -16,7 +16,7 @@
         <column_label>Gender</column_label>
         <comments/>
         <create_roles/>
-        <default_value/>
+        <default_value>Select</default_value>
         <defaultsort/>
         <delete_roles/>
         <dependent/>
@@ -59,7 +59,7 @@
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sys_dictionary_x_1597707_healthno_patient_gender</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-03 14:02:52</sys_updated_on>
+        <sys_updated_on>2025-12-20 10:23:07</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>

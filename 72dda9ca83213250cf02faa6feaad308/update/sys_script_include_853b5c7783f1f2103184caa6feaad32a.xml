@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1597707_healthno.HealthNowPatientUtils</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HealthNowPatientUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HealthNowPatientUtils = Class.create();
+HealthNowPatientUtils.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    getLastAppointmentDetails: function () {
+
+        var getEmail = this.getParameter('sysparm_email');
+        var result = {};
+
+        if (!getEmail){
+            return JSON.stringify(result);
+		}
+        // 1. Get Patient
+        var patientGR = new GlideRecord('x_1597707_healthno_patient');
+        patientGR.addQuery('email', getEmail);
+        patientGR.query();
+
+        if (!patientGR.next()){
+            return JSON.stringify(result);
+		}
+
+        result.patientSysId = patientGR.getValue('sys_id');
+        result.phone_number = patientGR.getValue('contact');
+        result.address = patientGR.getValue('address');
+        result.age = patientGR.getValue('age');
+        result.gender = patientGR.getValue('gender');// choice field
+
+        // 2. Get Last Appointment
+        var apptGR = new GlideRecord('x_1597707_healthno_appointment');
+        apptGR.addQuery('patient_name', patientGR.getValue('sys_id'));
+        apptGR.orderByDesc('appointment_date_time');
+        apptGR.setLimit(1);
+        apptGR.query();
+
+        if (apptGR.next()) {
+            result.specialist = apptGR.getValue('specialist'); // reference
+            result.doctor = apptGR.getValue('doctor');         // reference
+        }
+
+        return JSON.stringify(result);
+    }
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 10:31:36</sys_created_on>
+        <sys_id>853b5c7783f1f2103184caa6feaad32a</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>HealthNowPatientUtils</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_include_853b5c7783f1f2103184caa6feaad32a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 11:21:45</sys_updated_on>
+    </sys_script_include>
+</record_update>

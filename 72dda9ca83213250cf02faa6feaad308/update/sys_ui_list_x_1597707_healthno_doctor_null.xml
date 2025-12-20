@@ -9,11 +9,11 @@
             <position>0</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 21:20:36</sys_created_on>
-            <sys_id>d0372d678375ba10cf02faa6feaad371</sys_id>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
+            <sys_id>4648ccff8331f2103184caa6feaad39b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 21:20:36</sys_updated_on>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
@@ -24,11 +24,41 @@
             <position>1</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 21:20:36</sys_created_on>
-            <sys_id>58372d678375ba10cf02faa6feaad371</sys_id>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
+            <sys_id>c64804338371f2103184caa6feaad377</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 21:20:36</sys_updated_on>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>email</element>
+            <list_id display_value="x_1597707_healthno_doctor" element="NULL" name="x_1597707_healthno_doctor" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9837ede38375ba10cf02faa6feaad362</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
+            <sys_id>4e4804338371f2103184caa6feaad377</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>specialization</element>
+            <list_id display_value="x_1597707_healthno_doctor" element="NULL" name="x_1597707_healthno_doctor" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9837ede38375ba10cf02faa6feaad362</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
+            <sys_id>c24804338371f2103184caa6feaad378</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
@@ -36,14 +66,14 @@
             <list_id display_value="x_1597707_healthno_doctor" element="NULL" name="x_1597707_healthno_doctor" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9837ede38375ba10cf02faa6feaad362</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>2</position>
+            <position>4</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 21:20:36</sys_created_on>
-            <sys_id>dc372d678375ba10cf02faa6feaad371</sys_id>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
+            <sys_id>4a4804338371f2103184caa6feaad378</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 21:20:36</sys_updated_on>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
@@ -51,14 +81,14 @@
             <list_id display_value="x_1597707_healthno_doctor" element="NULL" name="x_1597707_healthno_doctor" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9837ede38375ba10cf02faa6feaad362</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>3</position>
+            <position>5</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 21:20:36</sys_created_on>
-            <sys_id>54372d678375ba10cf02faa6feaad372</sys_id>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
+            <sys_id>ce4804338371f2103184caa6feaad378</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 21:20:36</sys_updated_on>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
@@ -72,7 +102,7 @@
             <sum>false</sum>
             <sys_class_name>sys_ui_list</sys_class_name>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 21:20:36</sys_created_on>
+            <sys_created_on>2025-12-20 09:04:25</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>9837ede38375ba10cf02faa6feaad362</sys_id>
@@ -83,7 +113,7 @@
             <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
             <sys_update_name>sys_ui_list_x_1597707_healthno_doctor_null</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 21:20:36</sys_updated_on>
+            <sys_updated_on>2025-12-20 09:04:25</sys_updated_on>
             <sys_user/>
             <view display_value="Default view" name="NULL">Default view</view>
             <view_name/>
