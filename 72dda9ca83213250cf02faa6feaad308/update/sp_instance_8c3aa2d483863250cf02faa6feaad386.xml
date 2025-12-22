@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">832a26d483863250cf02faa6feaad383</sp_column>
+        <sp_widget display_value="HTML">8679ef89cb21120000f8d856634c9c4f</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-22 10:08:46</sys_created_on>
+        <sys_id>8c3aa2d483863250cf02faa6feaad386</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_instance_8c3aa2d483863250cf02faa6feaad386</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-22 10:10:36</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"html": {
+		"value": "<div style=\"width: 100%; padding: 22px 32px; background: #f4f8fb; border-left: 6px solid #1aa37a; border-radius: 10px; margin-bottom: 22px; font-family: 'Segoe UI', Arial, sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.04);\">\r\n<div style=\"display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;\"><!-- Left Content -->\r\n<div style=\"max-width: 720px;\">\r\n<h2 style=\"margin: 0; font-size: 22px; font-weight: 600; color: #0f4c81;\">Patient Dashboard</h2>\r\n<p style=\"margin-top: 8px; font-size: 14px; color: #444; line-height: 1.6;\">This is your secure personal dashboard. From here, you can manage appointments, review your medical records, and track ongoing care.</p>\r\n</div>\r\n<!-- Status Badge -->\r\n<div style=\"margin-top: 12px; padding: 8px 14px; background: #e9f7f2; color: #1aa37a; font-size: 13px; font-weight: 500; border-radius: 20px; white-space: nowrap;\">]]>🔐<![CDATA[ Logged in as Patient</div>\r\n</div>\r\n<!-- Divider -->\r\n<div style=\"margin-top: 18px; height: 1px; background: #dfe7ef;\">&nbsp;</div>\r\n<!-- Quick Info Row -->\r\n<div style=\"margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #555;\">]]>🗓<![CDATA[ View &amp; manage appointments ]]>📁<![CDATA[ Access medical history ]]>💊<![CDATA[ Review prescriptions ]]>🔔<![CDATA[ Get reminders &amp; updates</div>\r\n</div>",
+		"displayValue": "<div style=\"width: 100%; padding: 22px 32px; background: #f4f8fb; border-left: 6px solid #1aa37a; border-radius: 10px; margin-bottom: 22px; font-family: 'Segoe UI', Arial, sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.04);\">\n<div style=\"display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;\"><!-- Left Content -->\n<div style=\"max-width: 720px;\">\n<h2 style=\"margin: 0; font-size: 22px; font-weight: 600; color: #0f4c81;\">Patient Dashboard</h2>\n<p style=\"margin-top: 8px; font-size: 14px; color: #444; line-height: 1.6;\">This is your secure personal dashboard. From here, you can manage appointments, review your medical records, and track ongoing care.</p>\n</div>\n<!-- Status Badge -->\n<div style=\"margin-top: 12px; padding: 8px 14px; background: #e9f7f2; color: #1aa37a; font-size: 13px; font-weight: 500; border-radius: 20px; white-space: nowrap;\">]]>🔐<![CDATA[ Logged in as Patient</div>\n</div>\n<!-- Divider -->\n<div style=\"margin-top: 18px; height: 1px; background: #dfe7ef;\">&nbsp;</div>\n<!-- Quick Info Row -->\n<div style=\"margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #555;\">]]>🗓<![CDATA[ View &amp; manage appointments ]]>📁<![CDATA[ Access medical history ]]>💊<![CDATA[ Review prescriptions ]]>🔔<![CDATA[ Get reminders &amp; updates</div>\n</div>"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=8c3aa2d483863250cf02faa6feaad386"/>
+</record_update>
