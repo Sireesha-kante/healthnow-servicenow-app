@@ -70,6 +70,8 @@
             userSysId = userGR.sys_id;
         }
 
+	    assignPatientRole(userSysId);
+
         /* -------------------------
            3. Create Patient Record
         --------------------------*/
@@ -92,6 +94,32 @@
     --------------------------*/
     current.patient_name = patientSysId;
 	
+	function assignPatientRole(userSysId) {
+
+        if (!userSysId)
+            return;
+
+        // Get patient role
+        var roleGR = new GlideRecord('sys_user_role');
+        roleGR.addQuery('name', 'x_1597707_healthno.patient');
+        roleGR.query();
+
+        if (!roleGR.next())
+            return;
+
+        // Check if role already assigned
+        var mapGR = new GlideRecord('sys_user_has_role');
+        mapGR.addQuery('user', userSysId);
+        mapGR.addQuery('role', roleGR.sys_id);
+        mapGR.query();
+
+        if (!mapGR.next()) {
+            mapGR.initialize();
+            mapGR.user = userSysId;
+            mapGR.role = roleGR.sys_id;
+            mapGR.insert();
+        }
+    }
 
 })(current, previous);
 ]]></script>
@@ -101,7 +129,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>905d4c7b8371f2103184caa6feaad3c8</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Auto Create User &amp; Patient</sys_name>
         <sys_overrides/>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
@@ -109,7 +137,7 @@
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sys_script_905d4c7b8371f2103184caa6feaad3c8</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-20 10:26:37</sys_updated_on>
+        <sys_updated_on>2025-12-23 14:55:06</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>
