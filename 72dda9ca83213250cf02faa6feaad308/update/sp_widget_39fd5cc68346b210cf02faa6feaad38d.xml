@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function ($scope, spUtil) {
+
+    // Watch notification table in real time
+    spUtil.recordWatch(
+        $scope,
+        'x_1597707_healthno_notification',
+        'user=' + $scope.user.sys_id,
+        function () {
+            // Refresh widget data automatically
+            spUtil.update($scope);
+        }
+    );
+
+}
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Real Time Notifications</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+    data.notifications = [];
+
+    var gr = new GlideRecord('x_1597707_healthno_notification');
+    gr.addQuery('user', gs.getUserID());
+    gr.addQuery('is_read', false);
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(10);
+    gr.query();
+
+    while (gr.next()) {
+        data.notifications.push({
+            sys_id: gr.sys_id.toString(),
+            title: gr.title.toString(),
+            message: gr.message.toString(),
+            created: gr.sys_created_on.getDisplayValue()
+        });
+    }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-27 10:25:38</sys_created_on>
+        <sys_id>39fd5cc68346b210cf02faa6feaad38d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Real Time Notifications</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_39fd5cc68346b210cf02faa6feaad38d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-27 10:27:56</sys_updated_on>
+        <template><![CDATA[<div class="notification-panel">
+  <div ng-if="!data.notifications.length">
+    No new notifications
+  </div>
+
+  <div class="notification"
+       ng-repeat="n in data.notifications track by n.sys_id">
+    <strong>{{n.title}}</strong>
+    <p>{{n.message}}</p>
+    <small>{{n.created}}</small>
+    <hr>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>
