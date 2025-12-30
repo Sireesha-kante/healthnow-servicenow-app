@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
     <sp_container action="INSERT_OR_UPDATE">
-        <background_color/>
+        <background_color>#e7e9eb</background_color>
         <background_image/>
-        <background_style>default</background_style>
+        <background_style>cover</background_style>
         <bootstrap_alt>false</bootstrap_alt>
         <class_name/>
         <container_class_name/>
@@ -15,15 +15,15 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-12-20 17:06:05</sys_created_on>
         <sys_id>f5867d3f83353e10cf02faa6feaad3ac</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Healthnow Appointment - Container 1</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_container_f5867d3f83353e10cf02faa6feaad3ac</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-20 17:06:05</sys_updated_on>
+        <sys_updated_on>2025-12-30 21:39:07</sys_updated_on>
         <title/>
-        <width>container</width>
+        <width>container-fluid</width>
     </sp_container>
 </record_update>

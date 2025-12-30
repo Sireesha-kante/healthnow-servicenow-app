@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_visualization">
+    <par_visualization action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <certified>false</certified>
+        <description/>
+        <macroponent display_value="List - Simple">2b1c080881e05dc63b917044290b233f</macroponent>
+        <name>My Healthnow Appointment</name>
+        <properties>{"columns":"number,patientname,email,sys_created_on,specialist,appointment_date_time,status,patient_name","fixedQuery":"","groupByField":"patient_name","hideColumnFiltering":false,"hideColumnGrouping":false,"hideColumnReorder":false,"hideColumnResizing":false,"hideColumnSorting":false,"hideDotwalk":false,"hideEmptyStateImage":false,"hideHeader":false,"hideHighlightContent":false,"hideHighlightedValues":false,"hideInlineEditing":false,"hideLastRefreshedText":true,"hideLinks":false,"hidePersonalization":true,"hideRefreshButton":false,"hideRowSelector":false,"hideTitle":false,"hideTitleRowCount":false,"hideViewAll":false,"highlightContent":{"color":"","patterns":[]},"highlightedValueConfigId":"","followFilters":true,"limit":20,"listTitle":"My Healthnow Appointment","maxCharLimit":4000,"maxColumns":10,"overrideWordWrapUserPref":false,"query":"patient_name.patient_nameDYNAMIC90d1921e5f510100a9ad2572f2b477fe","refreshRequested":"","table":"x_1597707_healthno_appointment","wordWrap":false,"showBorder":true,"isDashboard":true,"bare":false}</properties>
+        <requested_by/>
+        <scheduled_count>0</scheduled_count>
+        <sys_class_name>par_visualization</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 16:08:28</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>26e320dc318f7c208ea04f99e96593cf</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>My Healthnow Appointment</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>par_visualization_26e320dc318f7c208ea04f99e96593cf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 17:12:16</sys_updated_on>
+        <type>List - Simple</type>
+    </par_visualization>
+</record_update>

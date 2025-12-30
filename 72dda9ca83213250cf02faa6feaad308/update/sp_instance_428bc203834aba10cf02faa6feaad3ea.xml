@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">d5ba4203834aba10cf02faa6feaad3dc</sp_column>
+        <sp_widget display_value="HTML">8679ef89cb21120000f8d856634c9c4f</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-30 20:58:06</sys_created_on>
+        <sys_id>428bc203834aba10cf02faa6feaad3ea</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_instance_428bc203834aba10cf02faa6feaad3ea</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-30 20:59:44</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"html": {
+		"value": "<!-- DOCTOR DASHBOARD LIGHT HEADER -->\r\n<div style=\"width: 100%; min-height: 220px; background: linear-gradient(135deg, #f6f9fc, #eef4f8); position: relative; overflow: hidden; border-radius: 12px; font-family: 'Segoe UI', Arial, sans-serif; border: 1px solid #e2e8f0;\"><!-- Soft subtle pattern -->\r\n<div style=\"position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px); background-size: 28px 28px; opacity: 0.4;\">&nbsp;</div>\r\n<!-- Content -->\r\n<div style=\"position: relative; max-width: 1100px; margin: 0 auto; padding: 40px 32px; display: flex; align-items: center;\"><!-- Text Content -->\r\n<div style=\"max-width: 720px; color: #1f2937;\">\r\n<h1 style=\"margin: 0 0 12px 0; font-size: 28px; font-weight: 600;\">Doctor Dashboard</h1>\r\n<p style=\"margin: 0; font-size: 15px; line-height: 1.7; color: #4b5563;\">A centralized view to review patient appointments, access medical records, and manage consultations in a secure and organized manner.</p>\r\n</div>\r\n</div>\r\n</div>",
+		"displayValue": "<!-- DOCTOR DASHBOARD LIGHT HEADER -->\n<div style=\"width: 100%; min-height: 220px; background: linear-gradient(135deg, #f6f9fc, #eef4f8); position: relative; overflow: hidden; border-radius: 12px; font-family: 'Segoe UI', Arial, sans-serif; border: 1px solid #e2e8f0;\"><!-- Soft subtle pattern -->\n<div style=\"position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px); background-size: 28px 28px; opacity: 0.4;\">&nbsp;</div>\n<!-- Content -->\n<div style=\"position: relative; max-width: 1100px; margin: 0 auto; padding: 40px 32px; display: flex; align-items: center;\"><!-- Text Content -->\n<div style=\"max-width: 720px; color: #1f2937;\">\n<h1 style=\"margin: 0 0 12px 0; font-size: 28px; font-weight: 600;\">Doctor Dashboard</h1>\n<p style=\"margin: 0; font-size: 15px; line-height: 1.7; color: #4b5563;\">A centralized view to review patient appointments, access medical records, and manage consultations in a secure and organized manner.</p>\n</div>\n</div>\n</div>"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=428bc203834aba10cf02faa6feaad3ea"/>
+</record_update>
