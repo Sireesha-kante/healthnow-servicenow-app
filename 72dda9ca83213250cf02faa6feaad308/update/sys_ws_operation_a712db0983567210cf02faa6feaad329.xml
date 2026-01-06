@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+        <http_method>POST</http_method>
+        <name>Register Patient</name>
+        <operation_script><![CDATA[(function process(request, response) {
+  var body = request.body.data;
+
+  // 1. Validate required fields
+  if(!body.name || !body.email || !body.phone || !body.password){
+    response.setStatus(400);
+    response.setBody({ message: "All fields are required." });
+    return;
+  }
+
+  // 2. Check if email or phone already exists
+  var checkGR = new GlideRecord('sys_user');
+  checkGR.addQuery('email', body.email);
+  checkGR.addQuery('phone', body.phone);
+  checkGR.setLimit(1);
+  checkGR.query();
+  if(checkGR.next()){
+    response.setStatus(400);
+    response.setBody({ message: "Email or phone already registered." });
+    return;
+  }
+
+  // 3. Create user
+  var userGR = new GlideRecord('sys_user');
+  userGR.initialize();
+  userGR.name = body.name;
+  userGR.user_name = body.email; // login username
+  userGR.email = body.email;
+  userGR.phone = body.phone;
+  userGR.active = true;
+  var userSysId = userGR.insert();
+
+  // 4. Set password
+  var userObj = new GlideRecord('sys_user');
+  if(userObj.get(userSysId)){
+      userObj.setPassword(body.password);
+  }
+
+  // 5. Assign patient role
+  var roleGR = new GlideRecord('sys_user_has_role');
+  roleGR.initialize();
+  roleGR.user = userSysId;
+  
+  var roleRec = new GlideRecord('sys_role');
+  roleRec.addQuery('name', 'patient'); // replace with exact patient role name
+  roleRec.query();
+  if(roleRec.next()){
+      roleGR.role = roleRec.sys_id;
+      roleGR.insert();
+  }
+
+  // 6. Return success
+  response.setBody({ message: "Patient registered successfully." });
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/x_1597707_healthno/patient_registration_api</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-06 07:16:40</sys_created_on>
+        <sys_id>a712db0983567210cf02faa6feaad329</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Register Patient</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_ws_operation_a712db0983567210cf02faa6feaad329</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 08:06:59</sys_updated_on>
+        <web_service_definition display_value="Patient Registration API">4a91dbc583567210cf02faa6feaad357</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>
