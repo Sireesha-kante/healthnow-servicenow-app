@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>patient_dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Patient Dashboard</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    var phone = gs.getSession().getClientData('patient_phone');
+
+    if (!phone) {
+        data.notLoggedIn = true;
+        return;
+    }
+
+    /* ---------------- APPOINTMENTS ---------------- */
+
+    data.appointments = [];
+    data.appointmentIds = [];
+
+    var appt = new GlideRecord('x_1597707_healthno_appointment');
+    appt.addQuery('phone_number', phone);
+    appt.orderByDesc('appointment_date_time');
+    appt.query();
+
+    while (appt.next()) {
+        var apptId = appt.sys_id.toString();
+
+        data.appointments.push({
+            sys_id: apptId,
+            date: appt.appointment_date_time.toString(),
+            doctor: appt.doctor.toString(),
+            status: appt.status.toString()
+        });
+
+        data.appointmentIds.push(apptId);
+    }
+
+    /* ---------------- MEDICAL HISTORY ---------------- */
+
+    data.medicalHistory = [];
+
+    if (data.appointmentIds.length > 0) {
+
+        var mh = new GlideRecord('x_1597707_healthno_medical_history');
+        mh.addQuery('apppointment_id', 'IN', data.appointmentIds.join(','));
+       mh.orderByDesc('appointment_date_time');
+        mh.query();
+
+        while (mh.next()) {
+            data.medicalHistory.push({
+                appointment: mh.apppointment_id.getDisplayValue(),
+                visitDate: mh.appointment_date_time.toString(),
+               // diagnosis: mh.u_diagnosis.toString(),
+                //treatment: mh.u_treatment.toString()
+            });
+        }
+    }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-06 06:21:50</sys_created_on>
+        <sys_id>2ef34b0d83d27210cf02faa6feaad3a1</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Patient Dashboard</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_2ef34b0d83d27210cf02faa6feaad3a1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 06:37:22</sys_updated_on>
+        <template><![CDATA[<div ng-if="data.notLoggedIn">
+  <h3>Please login to view your dashboard</h3>
+</div>
+
+<div ng-if="!data.notLoggedIn">
+
+  <!-- APPOINTMENTS -->
+  <h3>Your Appointments</h3>
+  <table class="table table-bordered">
+    <tr>
+      <th>Date</th>
+      <th>Doctor</th>
+      <th>Status</th>
+    </tr>
+    <tr ng-repeat="a in data.appointments">
+      <td>{{a.date}}</td>
+      <td>{{a.doctor}}</td>
+      <td>{{a.status}}</td>
+    </tr>
+  </table>
+
+  <!-- MEDICAL HISTORY -->
+  <h3>Medical History</h3>
+  <table class="table table-striped">
+    <tr>
+      <th>Appointment</th>
+      <th>Visit Date</th>
+      <th>Diagnosis</th>
+      <th>Treatment</th>
+    </tr>
+    <tr ng-repeat="m in data.medicalHistory">
+      <td>{{m.appointment}}</td>
+      <td>{{m.visitDate}}</td>
+      <td>{{m.diagnosis}}</td>
+      <td>{{m.treatment}}</td>
+    </tr>
+  </table>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>
