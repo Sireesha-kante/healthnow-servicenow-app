@@ -8,58 +8,77 @@
         <http_method>POST</http_method>
         <name>Register Patient</name>
         <operation_script><![CDATA[(function process(request, response) {
-  var body = request.body.data;
+    try {
+        var body = request.body.data;
 
-  // 1. Validate required fields
-  if(!body.name || !body.email || !body.phone || !body.password){
-    response.setStatus(400);
-    response.setBody({ message: "All fields are required." });
-    return;
-  }
+        if (!body || !body.name || !body.email || !body.phone || !body.password) {
+            response.setStatus(400);
+            response.setBody({ success: false, message: "Missing required fields" });
+            return;
+        }
 
-  // 2. Check if email or phone already exists
-  var checkGR = new GlideRecord('sys_user');
-  checkGR.addQuery('email', body.email);
-  checkGR.addQuery('phone', body.phone);
-  checkGR.setLimit(1);
-  checkGR.query();
-  if(checkGR.next()){
-    response.setStatus(400);
-    response.setBody({ message: "Email or phone already registered." });
-    return;
-  }
+        var check = new GlideRecord('sys_user');
+        check.addQuery('email', body.email);
+        check.query();
+        if (check.next()) {
+            response.setStatus(409);
+            response.setBody({ success: false, message: "User already exists" });
+            return;
+        }
 
-  // 3. Create user
-  var userGR = new GlideRecord('sys_user');
-  userGR.initialize();
-  userGR.name = body.name;
-  userGR.user_name = body.email; // login username
-  userGR.email = body.email;
-  userGR.phone = body.phone;
-  userGR.active = true;
-  var userSysId = userGR.insert();
+        var userGR = new GlideRecord('sys_user');
+        userGR.initialize();
+        userGR.name = body.name;
+        userGR.user_name = body.email;
+        userGR.email = body.email;
+        userGR.mobile_phone = body.phone;
+        userGR.active = true;
+        var userSysId = userGR.insert();
 
-  // 4. Set password
-  var userObj = new GlideRecord('sys_user');
-  if(userObj.get(userSysId)){
-      userObj.setPassword(body.password);
-  }
+        userGR.user_password.setDisplayValue(body.password);
+        userGR.update();
 
-  // 5. Assign patient role
-  var roleGR = new GlideRecord('sys_user_has_role');
-  roleGR.initialize();
-  roleGR.user = userSysId;
-  
-  var roleRec = new GlideRecord('sys_role');
-  roleRec.addQuery('name', 'patient'); // replace with exact patient role name
-  roleRec.query();
-  if(roleRec.next()){
-      roleGR.role = roleRec.sys_id;
-      roleGR.insert();
-  }
+		assignRoles(userSysId, [
+            'x_1597707_healthno.patient',
+            'x_1597707_healthno.user'
+        ]);
 
-  // 6. Return success
-  response.setBody({ message: "Patient registered successfully." });
+
+        response.setBody({
+            success: true,
+            message: "User registered successfully"
+        });
+
+    } catch (e) {
+        gs.error("Register API Error: " + e);
+        response.setStatus(500);
+        response.setBody({ success: false, message: e.toString() });
+    }
+
+	  function assignRoles(userSysId, roleNames) {
+
+        if (!userSysId || !roleNames || !roleNames.length)
+            return;
+
+        var roleGR = new GlideRecord('sys_user_role');
+        roleGR.addQuery('name', 'IN', roleNames.join(','));
+        roleGR.query();
+
+        while (roleGR.next()) {
+
+            var hasRoleGR = new GlideRecord('sys_user_has_role');
+            hasRoleGR.addQuery('user', userSysId);
+            hasRoleGR.addQuery('role', roleGR.sys_id);
+            hasRoleGR.query();
+
+            if (!hasRoleGR.next()) {
+                hasRoleGR.initialize();
+                hasRoleGR.user = userSysId;
+                hasRoleGR.role = roleGR.sys_id;
+                hasRoleGR.insert();
+            }
+        }
+    }
 })(request, response);
 ]]></operation_script>
         <operation_uri>/api/x_1597707_healthno/patient_registration_api</operation_uri>
@@ -75,14 +94,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-06 07:16:40</sys_created_on>
         <sys_id>a712db0983567210cf02faa6feaad329</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>Register Patient</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sys_ws_operation_a712db0983567210cf02faa6feaad329</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-06 08:06:59</sys_updated_on>
+        <sys_updated_on>2026-01-08 16:03:27</sys_updated_on>
         <web_service_definition display_value="Patient Registration API">4a91dbc583567210cf02faa6feaad357</web_service_definition>
         <web_service_version/>
     </sys_ws_operation>

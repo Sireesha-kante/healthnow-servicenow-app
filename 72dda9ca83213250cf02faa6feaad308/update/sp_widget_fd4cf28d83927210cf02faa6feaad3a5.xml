@@ -31,6 +31,7 @@
         });
     };
 };
+
 ]]></client_script>
         <controller_as>c</controller_as>
         <css/>
@@ -69,20 +70,22 @@
         }
     }
 
-})();]]></script>
+})();
+
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-06 05:41:33</sys_created_on>
         <sys_id>fd4cf28d83927210cf02faa6feaad3a5</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>HN Login</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_fd4cf28d83927210cf02faa6feaad3a5</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-06 06:09:25</sys_updated_on>
+        <sys_updated_on>2026-01-06 10:06:40</sys_updated_on>
         <template><![CDATA[<div class="panel panel-default">
   <div class="panel-heading">
     <h4>Patient Login</h4>

@@ -1,43 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[api.controller = function($http) {
-  var c = this;
+        <client_script><![CDATA[api.controller = function($http, $timeout) {
+    var c = this;
 
-  c.registerPatient = function() {
-    if(!c.name || !c.phone || !c.email || !c.password) {
-      c.errorMsg = "All fields are required.";
-      c.successMsg = "";
-      return;
-    }
+    c.user = {};
+    c.loading = false;
+    c.success = false;
+    c.message = '';
 
-    var payload = {
-      name: c.name,
-      user_name: c.email,
-      phone: c.phone,
-      email: c.email,
-      password: c.password
+    c.register = function () {
+        c.loading = true;
+        c.message = '';
+        c.success = false;
+
+        $http.post('https://dev309868.service-now.com/api/x_1597707_healthno/patient_registration_api', c.user)
+            .then(function (res) {
+
+                console.log('API RESPONSE:', res);
+
+                if (res.data && res.data.result && res.data.result.success) {
+
+                    c.success = true;
+                    c.message = res.data.result.message || 'Registration successful';
+
+                    $timeout(function () {
+                        var loginUrl =
+                            '/login.do?sysparm_redirect_url=' +
+                            encodeURIComponent('/sp?id=home') +
+                            '&user_name=' +
+                            encodeURIComponent(c.user.email);
+
+                        window.location.href = loginUrl;
+                    }, 1000);
+
+                } else {
+                    c.success = false;
+                    c.message = 'Unexpected response from server';
+                }
+            })
+            .catch(function (err) {
+                console.error('API ERROR:', err);
+                c.success = false;
+
+                if (err.data && err.data.error && err.data.error.message) {
+                    c.message = err.data.error.message;
+                } else {
+                    c.message = 'Registration failed';
+                }
+            })
+            .finally(function () {
+                c.loading = false;
+            });
     };
-
-    // Call the scoped API
-    $http.post('/api/x_1597707_healthno/patient_registration_api', payload).then(
-      function(response) {
-        c.successMsg = "Registration successful! Redirecting to login...";
-        c.errorMsg = "";
-        setTimeout(function(){
-          window.location.href = '/sp?id=login'; // redirect to login page
-        }, 2000);
-      },
-      function(error) {
-        c.errorMsg = error.data.message || "Registration failed. Try again.";
-        c.successMsg = "";
-      }
-    );
-  };
 };
 ]]></client_script>
         <controller_as>c</controller_as>
-        <css/>
+        <css>.patient-register-container {&#13;
+    max-width: 420px;&#13;
+    margin: 40px auto;&#13;
+    padding: 20px;&#13;
+    background: #ffffff;&#13;
+    border-radius: 8px;&#13;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);&#13;
+}&#13;
+&#13;
+.patient-register-container h2 {&#13;
+    text-align: center;&#13;
+    margin-bottom: 15px;&#13;
+}&#13;
+&#13;
+.patient-register-container input {&#13;
+    width: 100%;&#13;
+    padding: 10px;&#13;
+    margin-bottom: 12px;&#13;
+    border-radius: 5px;&#13;
+    border: 1px solid #ccc;&#13;
+}&#13;
+&#13;
+.patient-register-container button {&#13;
+    width: 100%;&#13;
+    padding: 10px;&#13;
+    background: #0070f3;&#13;
+    color: #fff;&#13;
+    border: none;&#13;
+    border-radius: 5px;&#13;
+    cursor: pointer;&#13;
+}&#13;
+&#13;
+.patient-register-container button:disabled {&#13;
+    background: #9bbcf5;&#13;
+}&#13;
+&#13;
+.success {&#13;
+    color: green;&#13;
+    text-align: center;&#13;
+    margin-top: 10px;&#13;
+}&#13;
+&#13;
+.error {&#13;
+    color: red;&#13;
+    text-align: center;&#13;
+    margin-top: 10px;&#13;
+}&#13;
+</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
@@ -53,52 +119,85 @@
         <option_schema/>
         <public>true</public>
         <roles/>
-        <script><![CDATA[(function() {
-  /* populate the 'data' object */
-  /* e.g., data.table = $sp.getValue('table'); */
+        <script><![CDATA[// (function() {
 
-})();]]></script>
+//   if (input && input.action === 'register') {
+
+//     // ]]>🔴<![CDATA[ CLEAR any previous patient session
+//     gs.getSession().clearClientData('patient_phone');
+
+//     var user = new GlideRecord('sys_user');
+//     user.addQuery('phone', input.phone);
+//     user.query();
+//     if (user.next()) {
+//       data.success = false;
+//       data.message = 'User already exists';
+//       return;
+//     }
+
+//     var u = new GlideRecord('sys_user');
+//     u.initialize();
+//     u.name = input.name;
+//     u.user_name = input.phone;
+//     u.phone = input.phone;
+//     u.email = input.email;
+//     u.setPassword(input.password);
+//     u.active = true;
+//     u.insert();
+
+//     data.success = true;
+//   }
+
+// })();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-06 06:50:19</sys_created_on>
         <sys_id>f77c8f4983167210cf02faa6feaad3c8</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>16</sys_mod_count>
         <sys_name>Register</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_f77c8f4983167210cf02faa6feaad3c8</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-06 07:14:06</sys_updated_on>
-        <template><![CDATA[<div class="patient-registration-widget">
-  <h3>Patient Registration</h3>
-  <form ng-submit="c.registerPatient()">
-    <div class="form-group">
-      <label>Name</label>
-      <input type="text" ng-model="c.name" class="form-control" required>
-    </div>
+        <sys_updated_on>2026-01-08 11:39:36</sys_updated_on>
+        <template><![CDATA[<div class="patient-register-container">
 
-    <div class="form-group">
-      <label>Phone Number</label>
-      <input type="text" ng-model="c.phone" class="form-control" required>
-    </div>
+  <h2>Patient Registration</h2>
 
-    <div class="form-group">
-      <label>Email</label>
-      <input type="email" ng-model="c.email" class="form-control" required>
-    </div>
+  <form ng-submit="c.register()" novalidate>
 
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" ng-model="c.password" class="form-control" required>
-    </div>
+    <input type="text"
+           placeholder="Full Name"
+           ng-model="c.user.name"
+           required />
 
-    <button type="submit" class="btn btn-primary mt-2">Register</button>
+    <input type="email"
+           placeholder="Email"
+           ng-model="c.user.email"
+           required />
+
+    <input type="text"
+           placeholder="Phone Number"
+           ng-model="c.user.phone"
+           required />
+
+    <input type="password"
+           placeholder="Password"
+           ng-model="c.user.password"
+           required />
+
+    <button type="submit" ng-disabled="c.loading">
+      {{c.loading ? 'Registering...' : 'Register'}}
+    </button>
+
   </form>
 
-  <div class="text-success mt-2" ng-if="c.successMsg">{{c.successMsg}}</div>
-  <div class="text-danger mt-2" ng-if="c.errorMsg">{{c.errorMsg}}</div>
+  <div class="success" ng-if="c.success">{{c.message}}</div>
+  <div class="error" ng-if="!c.success && c.message">{{c.message}}</div>
+
 </div>
 ]]></template>
     </sp_widget>
