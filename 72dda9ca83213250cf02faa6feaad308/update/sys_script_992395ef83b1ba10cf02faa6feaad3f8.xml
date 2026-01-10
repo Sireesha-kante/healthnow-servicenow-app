@@ -31,55 +31,73 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[(function executeRule(current, previous) {
+        <script><![CDATA[// (function executeRule(current, previous) {
 
-    // Only auto-assign for new patients
-    if (current.existing_patient == true)
+//     // Only auto-assign for new patients
+//     if (current.existing_patient == true)
+//         return;
+
+//     if (!current.specialization || current.doctor)
+//         return;
+
+//     var doctorGR = new GlideRecord('x_1597707_healthno_doctor');
+//     doctorGR.addQuery('specialization', current.specialization);
+//     doctorGR.addQuery('availability', true);
+//     doctorGR.addQuery('last_assigned', false);
+//     doctorGR.orderBy('sys_created_on');
+//     doctorGR.setLimit(1);
+//     doctorGR.query();
+
+//     // Reset round robin if needed
+//     if (!doctorGR.next()) {
+
+//         var resetGR = new GlideRecord('x_1597707_healthno_doctor');
+//         resetGR.addQuery('specialization', current.specialization);
+//         resetGR.addQuery('availability', true);
+//         resetGR.query();
+
+//         while (resetGR.next()) {
+//             resetGR.last_assigned = false;
+//             resetGR.update();
+//         }
+
+//         // Retry
+//         doctorGR.initialize();
+//         doctorGR.addQuery('specialization', current.specialization);
+//         doctorGR.addQuery('availability', true);
+//         doctorGR.addQuery('last_assigned', false);
+//         doctorGR.orderBy('sys_created_on');
+//         doctorGR.setLimit(1);
+//         doctorGR.query();
+
+//         if (!doctorGR.next())
+//             return;
+//     }
+
+//     // Assign doctor
+//     current.doctor = doctorGR.sys_id;
+//     doctorGR.last_assigned = true;
+//     doctorGR.update();
+
+// })();
+
+(function executeRule(current, previous) {
+
+    if (current.doctor)
         return;
 
-    if (!current.specialization || current.doctor)
+    if (!current.specialization)
         return;
 
-    var doctorGR = new GlideRecord('x_1597707_healthno_doctor');
-    doctorGR.addQuery('specialization', current.specialization);
-    doctorGR.addQuery('availability', true);
-    doctorGR.addQuery('last_assigned', false);
-    doctorGR.orderBy('sys_created_on');
-    doctorGR.setLimit(1);
-    doctorGR.query();
+    var utils = new HealthNowDoctorUtils();
+    utils.setParameter('sysparm_specialization', current.specialization);
+    var doctorId = utils.getAvailableDoctor();
 
-    // Reset round robin if needed
-    if (!doctorGR.next()) {
-
-        var resetGR = new GlideRecord('x_1597707_healthno_doctor');
-        resetGR.addQuery('specialization', current.specialization);
-        resetGR.addQuery('availability', true);
-        resetGR.query();
-
-        while (resetGR.next()) {
-            resetGR.last_assigned = false;
-            resetGR.update();
-        }
-
-        // Retry
-        doctorGR.initialize();
-        doctorGR.addQuery('specialization', current.specialization);
-        doctorGR.addQuery('availability', true);
-        doctorGR.addQuery('last_assigned', false);
-        doctorGR.orderBy('sys_created_on');
-        doctorGR.setLimit(1);
-        doctorGR.query();
-
-        if (!doctorGR.next())
-            return;
-    }
-
-    // Assign doctor
-    current.doctor = doctorGR.sys_id;
-    doctorGR.last_assigned = true;
-    doctorGR.update();
+    if (doctorId)
+        current.doctor = doctorId;
 
 })();
+
 ]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
@@ -87,7 +105,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>992395ef83b1ba10cf02faa6feaad3f8</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>AUTO ASSIGN DOCTOR (ROUND ROBIN)</sys_name>
         <sys_overrides/>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
@@ -95,7 +113,7 @@
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sys_script_992395ef83b1ba10cf02faa6feaad3f8</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-19 19:54:41</sys_updated_on>
+        <sys_updated_on>2026-01-09 12:13:16</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>

@@ -17,35 +17,45 @@
     };
 
     // Update
-    c.update = function (appt) {
+    c.showAppointmentDetails = function (appt) {
 
-        spModal.open({
-            title: 'Update Appointment',
-            size: 'md',
-            template: 'update_appointment_modal',
-            shared: {
-                dateValue: appt.dateValue,
-                doctor: appt.doctor,
-                specialization: appt.specialization
+    spModal.open({
+        title: 'Appointment Details',
+        size: 'md',
+        template: "
+            <div class="form-group">
+                <label>Doctor</label>
+                <input class="form-control" ng-model="c.appt.doctor" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Date</label>
+                <input type="date" class="form-control" ng-model="c.appt.date">
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Time</label>
+                <input type="time" class="form-control" ng-model="c.appt.time">
+            </div>
+        ",
+        buttons: [
+            {
+                label: 'Update',
+                primary: true,
+                action: function () {
+                    return c.updateAppointment();
+                }
             },
-            buttons: [
-                { label: 'Cancel', cancel: true },
-                { label: 'Save', primary: true }
-            ]
-        }).then(function (result) {
+            { label: 'Cancel' }
+        ]
+    });
 
-            // UI update
-            appt.dateValue = result.shared.dateValue;
-            appt.dateDisplay = moment(result.shared.dateValue).format('DD-MM-YYYY HH:mm');
+    c.appt = angular.copy(appt);
+};
+	
 
-            // Server update
-            c.server.get({
-                action: 'update',
-                sys_id: appt.sys_id,
-                dateTime: result.shared.dateValue
-            });
-        });
-    };
+
+
 };
 ]]></client_script>
         <controller_as>c</controller_as>
@@ -124,10 +134,20 @@
         }
         return;
     }
+	
+	var patientId = '';
+
+var patientGR = new GlideRecord('x_1597707_healthno_patient');
+patientGR.addQuery('patient_name', gs.getUserID()); // patient_name → sys_user
+patientGR.query();
+
+if (patientGR.next()) {
+    patientId = patientGR.sys_id.toString();
+}
 
     // Load appointments
     var gr = new GlideRecord('x_1597707_healthno_appointment');
-    gr.addQuery('patient_name.patient_name', gs.getUserID());
+    gr.addQuery('patient_name', patientId);
     gr.addQuery('status', '!=', 'Cancelled');
 	  gr.addQuery('status', '!=', 'Completed');
     gr.orderByDesc('appointment_date_time');
@@ -151,14 +171,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-08 18:59:26</sys_created_on>
         <sys_id>9596c44283d27210cf02faa6feaad308</sys_id>
-        <sys_mod_count>16</sys_mod_count>
+        <sys_mod_count>19</sys_mod_count>
         <sys_name>Patient Appointments List</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_9596c44283d27210cf02faa6feaad308</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-09 10:46:29</sys_updated_on>
+        <sys_updated_on>2026-01-09 21:56:06</sys_updated_on>
         <template><![CDATA[<div class="appointment-card"
      ng-repeat="a in data.appointments track by a.sys_id">
 
@@ -171,7 +191,7 @@
 
     <div>
         <button class="btn btn-primary btn-sm"
-                ng-click="c.update(a)">
+               ng-click="c.showAppointmentDetails(appt)">
             Update
         </button>
 

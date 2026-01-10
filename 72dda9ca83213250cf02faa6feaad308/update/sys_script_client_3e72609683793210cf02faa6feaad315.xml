@@ -40,10 +40,11 @@ function onChange(control, oldValue, newValue, isLoading) {
     if (isLoading || !newValue)
         return;
 
-    // If user manually selected doctor, do not auto-assign
-    if (g_form.getValue('manual_doctor_selected') === 'true') {
+
+
+    // If doctor already selected manually, do nothing
+    if (g_form.getValue('doctor'))
         return;
-    }
 
     var ga = new GlideAjax('HealthNowDoctorUtils');
     ga.addParam('sysparm_name', 'getAvailableDoctor');
@@ -52,13 +53,10 @@ function onChange(control, oldValue, newValue, isLoading) {
     ga.getXMLAnswer(function(answer) {
         if (answer) {
             g_form.setValue('doctor', answer);
-            g_form.setReadOnly('doctor', true);
-        } else {
-            g_form.clearValue('doctor');
-            alert('No available doctor found for selected specialization.');
         }
     });
 }
+
 
 ]]></script>
         <sys_class_name>sys_script_client</sys_class_name>
@@ -67,7 +65,7 @@ function onChange(control, oldValue, newValue, isLoading) {
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>3e72609683793210cf02faa6feaad315</sys_id>
-        <sys_mod_count>15</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>Auto Assign Doctor</sys_name>
         <sys_overrides/>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
@@ -75,7 +73,7 @@ function onChange(control, oldValue, newValue, isLoading) {
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sys_script_client_3e72609683793210cf02faa6feaad315</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-09 11:19:35</sys_updated_on>
+        <sys_updated_on>2026-01-09 12:07:57</sys_updated_on>
         <table>x_1597707_healthno_appointment</table>
         <type>onChange</type>
         <ui_type>0</ui_type>
