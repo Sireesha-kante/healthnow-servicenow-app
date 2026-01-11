@@ -6,13 +6,48 @@
   var c = this;
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css/>
+        <css>.dash-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.stat-card p {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.upcoming { border-top: 4px solid #2563eb; }
+.completed { border-top: 4px solid #16a34a; }
+.cancelled { border-top: 4px solid #dc2626; }
+.total { border-top: 4px solid #7c3aed; }
+</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
         <docs/>
         <field_list/>
-        <has_preview>false</has_preview>
+        <has_preview>true</has_preview>
         <id>patient_dashboard</id>
         <internal>false</internal>
         <link><![CDATA[function link(scope, element, attrs, controller) {
@@ -22,55 +57,80 @@
         <option_schema/>
         <public>true</public>
         <roles/>
-        <script><![CDATA[(function() {
-        var phone = gs.getSession().getClientData('patient_phone');
-        if (!phone) {
-            data.notLoggedIn = true;
-            return;
-        } /* ---------------- APPOINTMENTS ---------------- */
-        data.appointments = [];
-        data.appointmentIds = [];
-        var appt = new GlideRecord('x_1597707_healthno_appointment');
-        appt.addQuery('phone_number', phone);
-        appt.orderByDesc('appointment_date_time');
-        appt.query();
-        while (appt.next()) {
-            var apptId = appt.sys_id.toString();
-            data.appointments.push({
-                sys_id: apptId,
-                date: appt.appointment_date_time.toString(),
-                doctor: appt.doctor.toString(),
-                status: appt.status.toString()
-            });
-            data.appointmentIds.push(apptId);
-        } /* ---------------- MEDICAL HISTORY ---------------- */
-        data.medicalHistory = [];
-        if (data.appointmentIds.length > 0) {
-            var mh = new GlideRecord('x_1597707_healthno_medical_history');
-            mh.addQuery('apppointment_id', 'IN', data.appointmentIds.join(','));
-            mh.orderByDesc('appointment_date_time');
-            mh.query();
-            while (mh.next()) {
-                data.medicalHistory.push({
-                            appointment: mh.apppointment_id.getDisplayValue(),
-                            visitDate: mh.appointment_date_time.toString(),
-							//  // diagnosis:
-							//   mh.u_diagnosis.toString(), //treatment:
-							//    mh.u_treatment.toString() 
-							}); } } })();]]></script>
+        <script><![CDATA[(function () {
+
+  data.stats = {
+    upcoming: 0,
+    completed: 0,
+    cancelled: 0,
+    total: 0
+  };
+
+  // Resolve patient
+  var patientId = '';
+  var p = new GlideRecord('x_1597707_healthno_patient');
+  p.addQuery('patient_name', gs.getUserID());
+  p.query();
+  if (!p.next()) return;
+
+  patientId = p.sys_id.toString();
+
+  // Appointment stats
+  var gr = new GlideRecord('x_1597707_healthno_appointment');
+  gr.addQuery('patient_name', patientId);
+  gr.query();
+
+  while (gr.next()) {
+    data.stats.total++;
+
+    if (gr.status == 'Completed')
+      data.stats.completed++;
+    else if (gr.status == 'Cancelled')
+      data.stats.cancelled++;
+    else
+      data.stats.upcoming++;
+  }
+
+})();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-06 06:21:50</sys_created_on>
         <sys_id>2ef34b0d83d27210cf02faa6feaad3a1</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>Patient Dashboard</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_2ef34b0d83d27210cf02faa6feaad3a1</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-06 10:02:57</sys_updated_on>
-        <template><![CDATA[<div ng-if="data.notLoggedIn"> <h3>Please login to view your dashboard</h3> </div> <div ng-if="!data.notLoggedIn"> <!-- APPOINTMENTS --> <h3>Your Appointments</h3> <table class="table table-bordered"> <tr> <th>Date</th> <th>Doctor</th> <th>Status</th> </tr> <tr ng-repeat="a in data.appointments"> <td>{{a.date}}</td> <td>{{a.doctor}}</td> <td>{{a.status}}</td> </tr> </table> <!-- MEDICAL HISTORY --> <h3>Medical History</h3> <table class="table table-striped"> <tr> <th>Appointment</th> <th>Visit Date</th> <th>Diagnosis</th> <th>Treatment</th> </tr> <tr ng-repeat="m in data.medicalHistory"> <td>{{m.appointment}}</td> <td>{{m.visitDate}}</td> <td>{{m.diagnosis}}</td> <td>{{m.treatment}}</td> </tr> </table> </div>]]></template>
+        <sys_updated_on>2026-01-11 11:34:45</sys_updated_on>
+        <template><![CDATA[<h2 class="dash-title">My Dashboard</h2>
+
+<div class="stats-grid">
+
+  <div class="stat-card upcoming">
+    <h3>{{c.data.stats.upcoming}}</h3>
+    <p>Upcoming Appointments</p>
+  </div>
+
+  <div class="stat-card completed">
+    <h3>{{c.data.stats.completed}}</h3>
+    <p>Completed</p>
+  </div>
+
+  <div class="stat-card cancelled">
+    <h3>{{c.data.stats.cancelled}}</h3>
+    <p>Cancelled</p>
+  </div>
+
+  <div class="stat-card total">
+    <h3>{{c.data.stats.total}}</h3>
+    <p>Total Appointments</p>
+  </div>
+
+</div>
+]]></template>
     </sp_widget>
 </record_update>

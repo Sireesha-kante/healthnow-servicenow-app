@@ -18,66 +18,119 @@
 };
 ]]></client_script>
         <controller_as>c</controller_as>
-        <css>.notification-panel {
-    max-width: 420px;
-    margin: auto;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-.notification-card {
-    background: #ffffff;
-    border-left: 4px solid #2b8cff;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.notification-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.title {
-    font-weight: 600;
-    color: #1f2937;
-}
-
-.message {
-    margin: 6px 0;
-    color: #374151;
-    font-size: 14px;
-}
-
-.time {
-    font-size: 12px;
-    color: #6b7280;
-}
-
-.mark-btn {
-    background: transparent;
-    border: none;
-    color: #2563eb;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.mark-btn:hover {
-    text-decoration: underline;
-}
-
-.empty {
-    text-align: center;
-    color: #6b7280;
-    padding: 16px;
-}
+        <css>.notification-panel {&#13;
+  max-width: 420px;&#13;
+  margin: auto;&#13;
+  font-family: "Segoe UI", Arial, sans-serif;&#13;
+}&#13;
+&#13;
+/* Header */&#13;
+.notification-header {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  margin-top: 20px;&#13;
+  margin-bottom: 10px;&#13;
+}&#13;
+&#13;
+.title-wrap {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 8px;&#13;
+  color:#FF4949;&#13;
+}&#13;
+&#13;
+.notification-header h3 {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+.bell {&#13;
+  font-size: 20px;&#13;
+}&#13;
+&#13;
+/* Badge */&#13;
+.badge {&#13;
+  background: #ef4444;&#13;
+  color: #fff;&#13;
+  font-size: 12px;&#13;
+  font-weight: 600;&#13;
+  padding: 2px 8px;&#13;
+  border-radius: 999px;&#13;
+}&#13;
+&#13;
+/* Card */&#13;
+.notification-card {&#13;
+  background: #ffffff;&#13;
+  border-left: 4px solid #2563eb;&#13;
+  border-radius: 8px;&#13;
+  padding: 12px 14px;&#13;
+  margin-bottom: 12px;&#13;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);&#13;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;&#13;
+}&#13;
+&#13;
+.notification-card:hover {&#13;
+  transform: translateY(-2px);&#13;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);&#13;
+}&#13;
+&#13;
+.header {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.title {&#13;
+  font-weight: 600;&#13;
+  color: #1f2937;&#13;
+}&#13;
+&#13;
+.message {&#13;
+  margin: 6px 0;&#13;
+  color: #374151;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+.time {&#13;
+  font-size: 12px;&#13;
+  color: #6b7280;&#13;
+}&#13;
+&#13;
+.mark-btn {&#13;
+  background: transparent;&#13;
+  border: none;&#13;
+  color: #2563eb;&#13;
+  font-size: 12px;&#13;
+  cursor: pointer;&#13;
+}&#13;
+&#13;
+.mark-btn:hover {&#13;
+  text-decoration: underline;&#13;
+}&#13;
+&#13;
+/* Empty */&#13;
+.empty {&#13;
+  text-align: center;&#13;
+  color: #6b7280;&#13;
+  padding: 20px;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+body {&#13;
+  background: var(--bg);&#13;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;&#13;
+  color: var(--text);&#13;
+}&#13;
+&#13;
+.page-title {&#13;
+  font-size: 24px;&#13;
+  font-weight: 700;&#13;
+  margin: 24px 0;&#13;
+  text-align: center;&#13;
+  color: #0f172a;&#13;
+}&#13;
 </css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -132,22 +185,35 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-12-27 10:25:38</sys_created_on>
         <sys_id>39fd5cc68346b210cf02faa6feaad38d</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>16</sys_mod_count>
         <sys_name>Real Time Notifications</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_39fd5cc68346b210cf02faa6feaad38d</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-08 15:21:12</sys_updated_on>
+        <sys_updated_on>2026-01-11 12:09:06</sys_updated_on>
         <template><![CDATA[<div class="notification-panel">
 
- <!-- <div class="empty" ng-if="!data.notifications.length">
-    No new notifications
-  </div> -->
+  <!-- Header -->
+  <div class="notification-header">
+    <div class="title-wrap">
+      <span class="bell">]]>🔔<![CDATA[</span>
+      <h3>Notifications</h3>
+    </div>
+    <span class="badge" ng-if="c.data.notifications.length">
+      {{c.data.notifications.length}}
+    </span>
+  </div>
 
+  <!-- Empty State -->
+  <div class="empty" ng-if="!c.data.notifications.length">
+    No new notifications
+  </div>
+
+  <!-- Notification Cards -->
   <div class="notification-card"
-       ng-repeat="n in data.notifications">
+       ng-repeat="n in c.data.notifications track by n.sys_id">
 
     <div class="header">
       <span class="title">{{n.title}}</span>

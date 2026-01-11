@@ -14,9 +14,7 @@
 
     //Type appropriate comment here, and begin script below
     g_form.addInfoMessage(
-        "Your appointment request has been submitted successfully. " +
-        "Please log in to your HealthNow account to access your appointment details and medical history. " +
-        "Login credentials and password reset instructions have been sent to your registered email address."
+        "Your appointment request has been submitted successfully. " 
     );
 
 
@@ -27,7 +25,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>b197be04838abe10cf02faa6feaad352</sys_id>
-        <sys_mod_count>8</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>Show message</sys_name>
         <sys_overrides/>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
@@ -35,7 +33,7 @@
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sys_script_client_b197be04838abe10cf02faa6feaad352</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-21 16:44:09</sys_updated_on>
+        <sys_updated_on>2026-01-10 17:20:35</sys_updated_on>
         <table>x_1597707_healthno_appointment</table>
         <type>onSubmit</type>
         <ui_type>10</ui_type>

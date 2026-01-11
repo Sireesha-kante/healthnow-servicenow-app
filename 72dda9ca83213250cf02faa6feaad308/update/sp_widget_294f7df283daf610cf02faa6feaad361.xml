@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.appointment-card {&#13;
+  background: var(--card);&#13;
+  border-radius: 14px;&#13;
+  padding: 18px;&#13;
+  margin-bottom: 16px;&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
+  transition: transform 0.2s ease;&#13;
+}&#13;
+&#13;
+.appointment-card:hover {&#13;
+  transform: translateY(-3px);&#13;
+}&#13;
+&#13;
+.info b {&#13;
+  display: block;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>patient___recent_appointments</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Patient – Recent Appointments</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  data.recent = [];
+
+  // Resolve patient
+  var patientId = '';
+  var p = new GlideRecord('x_1597707_healthno_patient');
+  p.addQuery('patient_name', gs.getUserID());
+  p.query();
+  if (!p.next()) return;
+  patientId = p.sys_id.toString();
+
+  // Recent appointments
+  var gr = new GlideRecord('x_1597707_healthno_appointment');
+  gr.addQuery('patient_name', patientId);
+  gr.orderByDesc('appointment_date_time');
+  gr.setLimit(5);
+  gr.query();
+
+  while (gr.next()) {
+    data.recent.push({
+      number: gr.number.toString(),
+      doctor: gr.doctor.getDisplayValue(),
+      date: gr.appointment_date_time.getDisplayValue(),
+      status: gr.status.toString()
+    });
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:42:34</sys_created_on>
+        <sys_id>294f7df283daf610cf02faa6feaad361</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Patient – Recent Appointments</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_294f7df283daf610cf02faa6feaad361</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 12:01:25</sys_updated_on>
+        <template><![CDATA[<h3 class="section-title">Recent Appointments</h3>
+
+<div class="recent-card"
+     ng-repeat="r in c.data.recent">
+
+  <b>{{r.number}}</b><br>
+  Doctor: {{r.doctor}}<br>
+  {{r.date}}<br>
+  <span class="status {{r.status | lowercase}}">
+    {{r.status}}
+  </span>
+
+</div>
+
+<div class="empty"
+     ng-if="!c.data.recent.length">
+  No appointments yet.
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

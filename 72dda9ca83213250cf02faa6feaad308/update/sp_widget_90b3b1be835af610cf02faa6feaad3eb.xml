@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.medical-panel {&#13;
+  font-family: "Segoe UI", Arial, sans-serif;&#13;
+}&#13;
+&#13;
+.medical-card {&#13;
+  background: #ffffff;&#13;
+  padding: 16px;&#13;
+  border-radius: 10px;&#13;
+  margin-bottom: 16px;&#13;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);&#13;
+}&#13;
+&#13;
+.medical-card h4 {&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+&#13;
+.medical-card h5 {&#13;
+  margin-top: 12px;&#13;
+}&#13;
+&#13;
+.empty {&#13;
+  text-align: center;&#13;
+  color: #6b7280;&#13;
+  padding: 20px;&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>medical-history-view</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>medical-history-view</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  data.records = [];
+
+  if (!input || !input.appointment_id)
+    return;
+
+  var gr = new GlideRecord('x_1597707_healthno_medical_history');
+  gr.addQuery('apppointment_id', input.appointment_id);
+  gr.orderByDesc('sys_created_on');
+  gr.query();
+
+  while (gr.next()) {
+    data.records.push({
+      sys_id: gr.sys_id.toString(),
+      number: gr.number.toString(),
+      created_by: gr.sys_created_by.toString(),
+      created_on: gr.sys_created_on.getDisplayValue()
+    });
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 10:52:45</sys_created_on>
+        <sys_id>90b3b1be835af610cf02faa6feaad3eb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>medical-history-view</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_90b3b1be835af610cf02faa6feaad3eb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 10:52:45</sys_updated_on>
+        <template><![CDATA[<div class="medical-panel">
+
+  <div class="empty"
+       ng-if="!c.data.records.length">
+    No medical records found for this appointment.
+  </div>
+
+  <div class="medical-card"
+       ng-repeat="r in c.data.records">
+
+    <h4>Medical Record: {{r.number}}</h4>
+    <small>Created by: {{r.created_by}} | {{r.created_on}}</small>
+
+    <hr>
+
+    <h5>Lab Reports</h5>
+    <sp-attachment-list
+      table="'x_1597707_healthno_medical_history'"
+      sys-id="r.sys_id">
+    </sp-attachment-list>
+
+    <h5>Prescription</h5>
+    <sp-attachment-list
+      table="'x_1597707_healthno_medical_history'"
+      sys-id="r.sys_id">
+    </sp-attachment-list>
+
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>
