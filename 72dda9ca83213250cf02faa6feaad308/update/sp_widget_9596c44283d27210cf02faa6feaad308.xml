@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function (spModal,$window) {
+  var c = this;
+
+  // Cancel Appointment
+  c.cancel = function (appt, index) {
+    if (!confirm('Cancel this appointment?')) return;
+
+    c.server.get({
+      action: 'cancel',
+      sys_id: appt.sys_id
+    }).then(function () {
+      c.data.appointments.splice(index, 1);
+    });
+  };
+
+ c.viewAppointment = function (appt) {
+
+  spModal.open({
+    title: 'Appointment Details',
+    size: 'lg',
+    message:
+      "<div class='print-area'>" +
+
+      "<h3>Appointment</h3><hr>" +
+
+      "<p><b>Appointment ID:</b> " + appt.number + "</p>" +
+      "<p><b>Patient Name:</b> " + appt.patient + "</p>" +
+      "<p><b>Phone:</b> " + appt.phone + "</p>" +
+      "<p><b>Email:</b> " + appt.email + "</p>" +
+
+      "<p><b>Age:</b> " + appt.age + "</p>" +
+      "<p><b>Gender:</b> " + appt.gender + "</p>" +
+      "<p><b>Address:</b> " + appt.address + "</p>" +
+
+      "<p><b>Specialist:</b> " + appt.specialist + "</p>" +
+      "<p><b>Doctor:</b> " + appt.doctor + "</p>" +
+      "<p><b>Priority:</b> " + appt.priority + "</p>" +
+
+      "<p><b>Appointment Date & Time:</b> " + appt.dateDisplay + "</p>" +
+      "<p><b>Status:</b> " + appt.status + "</p>" +
+
+      "</div>",
+    buttons: [
+      {
+        label: 'Print',
+        primary: true,
+        action: function () {
+          window.print();
+        }
+      },
+      { label: 'Close' }
+    ]
+  });
+};
+
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color:#000249;
+  text-align : center;
+}
+
+.appointment-card {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.info strong {
+  font-size: 16px;
+}
+
+.status {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.actions .btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.update {
+  background: #2563eb;
+  color: white;
+  margin-right: 8px;
+}
+
+.cancel {
+  background: #ef4444;
+  color: white;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>patient_appointment_list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Patient Appointments List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  data.appointments = [];
+
+  // Cancel
+  if (input && input.action === 'cancel') {
+    var c = new GlideRecord('x_1597707_healthno_appointment');
+    if (c.get(input.sys_id)) {
+      c.status = 'Cancelled';
+      c.update();
+    }
+    return;
+  }
+
+  // Update
+  if (input && input.action === 'update') {
+    var u = new GlideRecord('x_1597707_healthno_appointment');
+    if (u.get(input.sys_id)) {
+      u.appointment_date_time = input.dateTime;
+      u.update();
+    }
+    return;
+  }
+
+  // Get patient
+  var patientId = '';
+  var p = new GlideRecord('x_1597707_healthno_patient');
+  p.addQuery('patient_name', gs.getUserID());
+  p.query();
+  if (p.next()) patientId = p.sys_id;
+
+  // Load appointments
+  var gr = new GlideRecord('x_1597707_healthno_appointment');
+  gr.addQuery('patient_name', patientId);
+  gr.addQuery('appointment_date_time', '>=', new GlideDateTime().getDisplayValue());
+  gr.addQuery('status', 'NOT IN', 'Cancelled,Completed');
+  gr.orderBy('appointment_date_time');
+  gr.query();
+
+  while (gr.next()) {
+    data.appointments.push({
+      sys_id: gr.sys_id.toString(),
+      number: gr.number.toString(),
+      patient: gr.patient_name.getDisplayValue(),
+      phone: gr.phone_number.toString(),
+      email: gr.email.toString(),
+      existing: gr.existing_patient.toString(),
+      age: gr.age.toString(),
+      gender: gr.gender.getDisplayValue(),
+      address: gr.address.toString(),
+      specialist: gr.specialist.getDisplayValue(),
+      doctor: gr.doctor.getDisplayValue(),
+      priority: gr.priority.getDisplayValue(),
+      dateDisplay: gr.appointment_date_time.getDisplayValue(),
+      status: gr.status.toString()
+    });
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-08 18:59:26</sys_created_on>
+        <sys_id>9596c44283d27210cf02faa6feaad308</sys_id>
+        <sys_mod_count>38</sys_mod_count>
+        <sys_name>Patient Appointments List</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_9596c44283d27210cf02faa6feaad308</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 10:43:15</sys_updated_on>
+        <template><![CDATA[<h2 class="page-title">
+  My Future Appointments
+</h2>
+
+<div class="appointment-card"
+     ng-repeat="a in c.data.appointments track by a.sys_id">
+
+  <div class="info">
+    Appointment Scheduled at <strong> '{{a.dateDisplay}} '</strong><br>
+    <b> Doctor: {{a.doctor}}</b><br>
+    <b> Specialization: {{a.special}}</b><br>
+    <b><span class="status">{{a.status}}</span></b>
+  </div>
+
+    <div>
+    <button class="btn btn-primary btn-sm"
+            ng-click="c.viewAppointment(a)">
+      View
+    </button>
+
+    <button class="btn cancel"
+            ng-click="c.cancel(a, $index)">
+      Cancel
+    </button>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

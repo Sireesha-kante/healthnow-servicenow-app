@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1597707_healthno_appointment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Notification Creator</name>
+        <order>500</order>
+        <priority>500</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+    // Exit immediately if current is not defined (prevents the "undefined" error)
+    if (!current) {
+        return;
+    }
+
+    // -----------------------------
+    // PATIENT NOTIFICATION
+    // -----------------------------
+    // Check if the reference field 'patient_name' has a value
+    if (!current.patient_name.nil()) {
+        
+        // Safely access the user reference from the patient record
+        var patientUser = current.patient_name.patient_name;
+
+        if (patientUser) {
+            var patientNotif = new GlideRecord('x_1597707_healthno_notification');
+            patientNotif.initialize();
+            patientNotif.user = patientUser.toString();
+            patientNotif.appointment = current.sys_id;
+            patientNotif.title = 'Appointment Confirmed';
+          var pName = patientUser.getDisplayValue() + '';
+            var pDate = current.appointment_date_time.getDisplayValue();
+            
+            patientNotif.message = 'Hi ' + pName + ', your appointment is scheduled on ' + pDate;
+            patientNotif.isread = false;
+            patientNotif.insert();
+            
+            gs.info('Patient notification inserted for: ' + patientUser.getDisplayValue() + patientNotif.message);
+        }
+    }
+
+    // -----------------------------
+    // DOCTOR NOTIFICATION
+    // -----------------------------
+    // Check if the reference field 'doctor' has a value
+    if (!current.doctor.nil()) {
+
+        // Safely access the user reference from the doctor record
+        var doctorUser = current.doctor.doctor_name;
+
+        if (doctorUser) {
+            var doctorNotif = new GlideRecord('x_1597707_healthno_notification');
+            doctorNotif.initialize();
+            doctorNotif.user = doctorUser.toString();
+            doctorNotif.appointment = current.sys_id;
+            doctorNotif.title = 'New Appointment Assigned';
+              var dDate = current.appointment_date_time.getDisplayValue();
+            var pNameForDoc = current.patient_name.patient_name.getDisplayValue();
+            
+            doctorNotif.message = 'You have a new appointment on ' + dDate + ' with patient ' + pNameForDoc;
+            doctorNotif.isread = false;
+            doctorNotif.insert();
+            
+            gs.info('Doctor notification inserted for: ' + doctorUser.getDisplayValue()+  doctorNotif.message);
+        }
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-27 10:18:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e519188e8306b210cf02faa6feaad3f5</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_name>Notification Creator</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_e519188e8306b210cf02faa6feaad3f5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-28 12:18:59</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=e519188e8306b210cf02faa6feaad3f5"/>
+</record_update>

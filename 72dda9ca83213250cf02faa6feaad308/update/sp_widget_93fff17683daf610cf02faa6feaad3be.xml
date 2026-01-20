@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.chart-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* 🔥 CRITICAL FIX */
+sp-chart {
+  display: block;
+  height: 260px;
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>patient___appointment_status_chart</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Patient – Appointment Status Chart</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  data.statusChart = {
+    labels: ['Upcoming', 'Completed', 'Cancelled'],
+    values: [0, 0, 0]
+  };
+
+  data.monthly = {
+    labels: [],
+    values: []
+  };
+
+  var monthCounts = {};
+
+  var patientGR = new GlideRecord('x_1597707_healthno_patient');
+  patientGR.addQuery('patient_name', gs.getUserID());
+  patientGR.query();
+  if (!patientGR.next()) return;
+
+  var apptGR = new GlideRecord('x_1597707_healthno_appointment');
+  apptGR.addQuery('patient_name', patientGR.sys_id);
+  apptGR.query();
+
+  while (apptGR.next()) {
+
+    // Status counts
+    if (apptGR.status == 'Completed') {
+      data.statusChart.values[1]++;
+    } else if (apptGR.status == 'Cancelled') {
+      data.statusChart.values[2]++;
+    } else {
+      data.statusChart.values[0]++;
+    }
+
+    // Monthly counts
+    if (apptGR.appointment_date_time) {
+      var gdt = new GlideDateTime(apptGR.appointment_date_time);
+      var label = gdt.getYearUTC() + '-' + (gdt.getMonthUTC() + 1);
+      monthCounts[label] = (monthCounts[label] || 0) + 1;
+    }
+  }
+
+  // Sort months chronologically
+  Object.keys(monthCounts).sort().forEach(function (k) {
+    data.monthly.labels.push(k);
+    data.monthly.values.push(monthCounts[k]);
+  });
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:44:54</sys_created_on>
+        <sys_id>93fff17683daf610cf02faa6feaad3be</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Patient – Appointment Status Chart</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_93fff17683daf610cf02faa6feaad3be</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 12:19:25</sys_updated_on>
+        <template><![CDATA[<!-- STATUS PIE -->
+<div class="chart-card">
+  <h3 class="section-title">Appointment Status</h3>
+
+  <sp-chart
+    type="pie"
+    labels="c.data.statusChart.labels"
+    values="c.data.statusChart.values">
+  </sp-chart>
+</div>
+
+<!-- MONTHLY BAR -->
+<div class="chart-card">
+  <h3 class="section-title">Appointments by Month</h3>
+
+  <sp-chart
+    type="bar"
+    labels="c.data.monthly.labels"
+    values="c.data.monthly.values">
+  </sp-chart>
+</div>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>93fff17683daf610cf02faa6feaad3be</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:44:54</sys_created_on>
+        <sys_id>5bfff17683daf610cf02faa6feaad3c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 11:44:54</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

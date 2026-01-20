@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="number" label="Medical Record Id" language="en" table="x_1597707_healthno_medical_history">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <help/>
+            <hint/>
+            <label>Medical Record Id</label>
+            <language>en</language>
+            <name>x_1597707_healthno_medical_history</name>
+            <plural>Medical Record Ids</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-03 08:59:11</sys_created_on>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_name>Medical Record Id</sys_name>
+            <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+            <sys_update_name>sys_documentation_x_1597707_healthno_medical_history_number_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-03 09:01:19</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

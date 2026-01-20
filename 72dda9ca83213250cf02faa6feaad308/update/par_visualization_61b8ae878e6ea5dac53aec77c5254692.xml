@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_visualization">
+    <par_visualization action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <certified>false</certified>
+        <description/>
+        <macroponent display_value="Column">2bd5dc19a7ad083941b7c992a966dd78</macroponent>
+        <name>Patients Visit</name>
+        <properties>{"applyDateRange":false,"bareBorder":false,"chartVariation":"stacked","configVersion":"23.0.0-ci-SNAPSHOT","dataSources":[{"allowRealTime":true,"dataCategories":["group","simple","trend"],"filterQuery":"doctor.doctor_nameDYNAMIC90d1921e5f510100a9ad2572f2b477fe","id":"dGFibGV4XzE1OTc3MDdfaGVhbHRobm9fYXBwb2ludG1lbnQxNzY3MDE4MzgxNDI4ODI4Mzg2ODcuMDU3NjM0ODI=","isDatabaseView":false,"preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"sourceType":"table","tableOrViewName":"x_1597707_healthno_appointment","label":"Appointment"}],"dateFormat":"default","disableTooltip":false,"emptyStateAlignment":"vertical-centered","emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateHeading":"No data available.","emptyStateIllustration":"no-data","enableCustomEmptyState":false,"enableDrilldown":true,"extensionType":"bar","filterConfigurations":[],"followFilters":true,"groupBy":[{"disableRanges":false,"groupBy":[{"dataSource":"dGFibGV4XzE1OTc3MDdfaGVhbHRobm9fYXBwb2ludG1lbnQxNzY3MDE4MzgxNDI4ODI4Mzg2ODcuMDU3NjM0ODI=","groupByField":"patient_name","isChoice":false,"isPaBucket":false,"isRange":false,"metric":"ZEdGaWJHVjRYekUxT1RjM01EZGZhR1ZoYkhSb2JtOWZZWEJ3YjJsdWRHMWxiblF4TnpZM01ERTRNemd4TkRJNE9ESTRNemcyT0RjdU1EVTNOak0wT0RJPTE3NjcwMTgzODE0Mjg3MTcyOTU4Ny4wMDM5MDUzNg=="}],"hideZeroValues":false,"maxNumberOfGroups":12,"numberOfGroupsBasedOn":"NO_OF_GROUP_BASED_ON_PER_METRIC","showOthers":false}],"headerTitle":"Patients Visit","hideMatrixAggregate":false,"hideYAxis0":false,"hideYAxis1":true,"hideYAxis2":true,"hideYAxis3":true,"hideYAxis4":true,"legendExpandToFit":true,"legendHorizontalAlignment":"center","legendPosition":"bottom","lineStrokeWidth":"2","metrics":[{"aggregateFunction":"COUNT","axisId":"primary","dataSource":"dGFibGV4XzE1OTc3MDdfaGVhbHRobm9fYXBwb2ludG1lbnQxNzY3MDE4MzgxNDI4ODI4Mzg2ODcuMDU3NjM0ODI=","id":"ZEdGaWJHVjRYekUxT1RjM01EZGZhR1ZoYkhSb2JtOWZZWEJ3YjJsdWRHMWxiblF4TnpZM01ERTRNemd4TkRJNE9ESTRNemcyT0RjdU1EVTNOak0wT0RJPTE3NjcwMTgzODE0Mjg3MTcyOTU4Ny4wMDM5MDUzNg==","transforms":[{"transform":{"transform":"Reference","name":"chart-subjects"}}],"numberFormat":{"customFormat":true,"abbreviationEnabled":true,"numberInTooltipsEnabled":true},"dateFormat":{"customFormat":false},"stringFormat":{"customFormat":false}}],"newReporting":false,"numberOfPeriods":2,"refreshFrequency":null,"scoreType":"latest","showBorder":true,"showComment":false,"showConfidenceBand":false,"showDataLabels":false,"showDataPassthrough":false,"showFilterIcon":true,"showFirstGroupAggregate":false,"showForecast":false,"showForecastRange":false,"showHeader":true,"showHeaderSeparator":false,"showLegend":true,"showLegendValue":false,"showSecondGroupAggregate":false,"showSubAggregate":false,"showTarget":false,"showThreshold":false,"showTotalAggregate":false,"showContinuousLine":true,"enableAddZerosAtApi":true,"showMarkers":false,"showTrend":false,"showXGrid":false,"showYGrid":true,"sortBy":"name","sortByOrder":"asc","telemetry":"null","trendBy":{"trendByFrequency":"year","trendByMinuteInterval":null,"trendByFields":[{"field":"appointment_date_time","metric":"ZEdGaWJHVjRYekUxT1RjM01EZGZhR1ZoYkhSb2JtOWZZWEJ3YjJsdWRHMWxiblF4TnpZM01ERTRNemd4TkRJNE9ESTRNemcyT0RjdU1EVTNOak0wT0RJPTE3NjcwMTgzODE0Mjg3MTcyOTU4Ny4wMDM5MDUzNg=="}]},"wrapTitle":false,"yAxis0Position":"left","showDataTable":false,"colorConfig":{"type":"palette","palette":"f08a294943300210c25373e60db8f245"},"componentId":"iwt7op3m","filterPerMetric":[],"showDateRangeByDefault":false,"allowChangeDateRange":false,"period":null,"showChangeFrom":null,"allowAdditionalGroupByPerMetric":true}</properties>
+        <requested_by/>
+        <scheduled_count>0</scheduled_count>
+        <sys_class_name>par_visualization</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 14:24:55</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>61b8ae878e6ea5dac53aec77c5254692</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Patients Visit</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>par_visualization_61b8ae878e6ea5dac53aec77c5254692</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 14:28:10</sys_updated_on>
+        <type>Column</type>
+    </par_visualization>
+</record_update>

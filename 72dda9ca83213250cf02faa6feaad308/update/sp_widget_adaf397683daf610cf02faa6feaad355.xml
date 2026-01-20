@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>patient___monthly_appointments</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Patient – Monthly Appointments</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  data.labels = [];
+  data.values = [];
+
+  var counts = {};
+
+  var p = new GlideRecord('x_1597707_healthno_patient');
+  p.addQuery('patient_name', gs.getUserID());
+  p.query();
+  if (!p.next()) return;
+
+  var gr = new GlideRecord('x_1597707_healthno_appointment');
+  gr.addQuery('patient_name', p.sys_id);
+  gr.query();
+
+  while (gr.next()) {
+    if (!gr.appointment_date_time)
+      continue;
+
+    var gdt = new GlideDateTime(gr.appointment_date_time);
+    var label = gdt.getYearUTC() + '-' + (gdt.getMonthUTC() + 1);
+
+    counts[label] = (counts[label] || 0) + 1;
+  }
+
+  for (var k in counts) {
+    data.labels.push(k);
+    data.values.push(counts[k]);
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:43:25</sys_created_on>
+        <sys_id>adaf397683daf610cf02faa6feaad355</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Patient – Monthly Appointments</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_adaf397683daf610cf02faa6feaad355</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 11:54:00</sys_updated_on>
+        <template><![CDATA[<h3 class="section-title">Appointments by Month</h3>
+
+<div ng-if="c.data.labels.length && c.data.values.length">
+  <sp-chart
+    type="bar"
+    labels="c.data.labels"
+    values="c.data.values">
+  </sp-chart>
+</div>
+
+<div class="empty" ng-if="!c.data.labels.length">
+  No data available
+</div>
+
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>adaf397683daf610cf02faa6feaad355</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:43:25</sys_created_on>
+        <sys_id>65af397683daf610cf02faa6feaad35a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 11:43:25</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

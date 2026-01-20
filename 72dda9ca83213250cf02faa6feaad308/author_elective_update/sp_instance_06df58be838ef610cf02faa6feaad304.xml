@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">41df10fe838ef610cf02faa6feaad3f5</sp_column>
+        <sp_widget display_value="Report">e41aa2d29f0222008252baac757fcfce</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 18:29:08</sys_created_on>
+        <sys_id>06df58be838ef610cf02faa6feaad304</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_instance_06df58be838ef610cf02faa6feaad304</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 18:29:40</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"report_id": {
+		"value": "7ee4d43a834ef610cf02faa6feaad339",
+		"displayValue": "My Healthnow Appointment"
+	},
+	"show_title": {
+		"value": "true",
+		"displayValue": "true"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=06df58be838ef610cf02faa6feaad304"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sp_instance_06df58be838ef610cf02faa6feaad304</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_instance"&gt;&lt;sp_instance action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;class_name/&gt;&lt;color&gt;default&lt;/color&gt;&lt;css/&gt;&lt;glyph/&gt;&lt;id/&gt;&lt;order&gt;1&lt;/order&gt;&lt;roles/&gt;&lt;short_description/&gt;&lt;size&gt;md&lt;/size&gt;&lt;sp_column display_value="1"&gt;41df10fe838ef610cf02faa6feaad3f5&lt;/sp_column&gt;&lt;sp_widget display_value="Report"&gt;e41aa2d29f0222008252baac757fcfce&lt;/sp_widget&gt;&lt;sys_class_name&gt;sp_instance&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-29 18:29:08&lt;/sys_created_on&gt;&lt;sys_id&gt;06df58be838ef610cf02faa6feaad304&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package display_value="HealthNow" source="x_1597707_healthno"&gt;72dda9ca83213250cf02faa6feaad308&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="HealthNow"&gt;72dda9ca83213250cf02faa6feaad308&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_instance_06df58be838ef610cf02faa6feaad304&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-29 18:29:40&lt;/sys_updated_on&gt;&lt;title/&gt;&lt;url/&gt;&lt;widget_parameters&gt;&lt;![CDATA[{
+	"report_id": {
+		"value": "7ee4d43a834ef610cf02faa6feaad339",
+		"displayValue": "My Healthnow Appointment"
+	},
+	"show_title": {
+		"value": "true",
+		"displayValue": "true"
+	}
+}]]&gt;&lt;/widget_parameters&gt;&lt;/sp_instance&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=06df58be838ef610cf02faa6feaad304"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-965514265</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>214c0e22834eb610cf02faa6feaad3e5</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 18:29:40</sys_created_on>
+        <sys_id>7dffd0fe838ef610cf02faa6feaad3d7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b6b5f83640000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 18:29:40</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>bdffd0fe248ef61007e6d0aa40ee27d6</update_guid>
+        <update_guid_history>bdffd0fe248ef61007e6d0aa40ee27d6:-965514265,02df58beb88ef610a63356be7177a007:1194984706</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">e6c7e8be83cef610cf02faa6feaad336</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 19:03:50</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>5f961029dffb48f8a295b22443d205e9</sys_id>
+        <sys_metadata>06df58be838ef610cf02faa6feaad304</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sp_instance_06df58be838ef610cf02faa6feaad304</sys_update_name>
+        <sys_update_version display_value="sp_instance_06df58be838ef610cf02faa6feaad304">7dffd0fe838ef610cf02faa6feaad3d7</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 19:03:50</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

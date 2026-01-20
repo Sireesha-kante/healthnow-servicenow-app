@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1597707_healthno_appointment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>MAX APPOINTMENTS PER DOCTOR</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    // gs.addInfoMessage('BR[1]: Appointment validation started');
+    // gs.addInfoMessage('BR[2]: Current sys_id = ' + current.sys_id);
+    // gs.addInfoMessage('BR[3]: Current operation = ' + (current.isNewRecord() ? 'INSERT' : 'UPDATE'));
+
+    // ---------------- DOCTOR CHECK ----------------
+    var doctorSysId = current.doctor;
+    //gs.addInfoMessage('BR[4]: Doctor sys_id on appointment = ' + doctorSysId);
+
+    var docGR = new GlideRecord('x_1597707_healthno_doctor');
+    if (!docGR.get(doctorSysId)) {
+      //  gs.addInfoMessage('BR[5 FAIL]: Doctor record NOT found for sys_id = ' + doctorSysId);
+        return;
+    }
+
+    // gs.addInfoMessage(
+    //     'BR[5 PASS]: Doctor found → ' +
+    //     docGR.getDisplayValue('doctor_name') +
+    //     ' | doctor sys_id = ' + docGR.getUniqueValue()
+    // );
+
+    // ---------------- MAX APPOINTMENTS ----------------
+    var maxAllowedRaw = docGR.getValue('max_appointments');
+    var maxAllowed = parseInt(maxAllowedRaw, 10);
+
+    // gs.addInfoMessage(
+    //     'BR[6]: Doctor max_appointments raw = [' +
+    //     maxAllowedRaw + '] parsed = [' + maxAllowed + ']'
+    // );
+
+    if (!maxAllowed || maxAllowed <= 0) {
+        gs.addInfoMessage('BR[6 FAIL]: max_appointments invalid → skipping validation');
+        return;
+    }
+
+    // ---------------- DATE WINDOW (FIXED) ----------------
+    var rawDT = current.getValue('appointment_date_time');
+    //gs.addInfoMessage('BR[7]: Raw appointment_date_time (string) = ' + rawDT);
+
+    // Extract DATE only (yyyy-MM-dd)
+    var dateOnly = rawDT.split(' ')[0];
+   // gs.addInfoMessage('BR[8]: Extracted dateOnly = ' + dateOnly);
+
+    // Build start & end safely (NO mutation)
+    var startDT = new GlideDateTime(dateOnly + ' 00:00:00');
+    var endDT   = new GlideDateTime(dateOnly + ' 23:59:59');
+
+    // gs.addInfoMessage(
+    //     'BR[9]: Date window (UTC) = ' +
+    //     startDT.getValue() + ' → ' + endDT.getValue()
+    // );
+
+    // gs.addInfoMessage(
+    //     'BR[10]: Date window (Display) = ' +
+    //     startDT.getDisplayValue() + ' → ' + endDT.getDisplayValue()
+    // );
+
+    // ---------------- AGGREGATE QUERY ----------------
+    var ga = new GlideAggregate('x_1597707_healthno_appointment');
+    ga.addQuery('doctor', doctorSysId);
+    ga.addQuery('appointment_date_time', '>=', startDT);
+    ga.addQuery('appointment_date_time', '<=', endDT);
+    ga.addQuery('sys_id', '!=', current.sys_id);
+    ga.addAggregate('COUNT');
+    ga.query();
+
+    //gs.addInfoMessage('BR[11]: Aggregate query executed');
+
+    var count = 0;
+    if (ga.next()) {
+        count = parseInt(ga.getAggregate('COUNT'), 10);
+    }
+
+    // gs.addInfoMessage(
+    //     'BR[12]: COUNT result = ' + count +
+    //     ' | maxAllowed = ' + maxAllowed
+    // );
+
+    // ---------------- EXTRA PROOF ----------------
+    var sanityGR = new GlideRecord('x_1597707_healthno_appointment');
+    sanityGR.addQuery('doctor', doctorSysId);
+    sanityGR.query();
+
+    // gs.addInfoMessage(
+    //     'BR[13]: TOTAL appointments for doctor (ALL dates) = ' +
+    //     sanityGR.getRowCount()
+    // );
+
+    // ---------------- FINAL DECISION ----------------
+    if (count >= maxAllowed) {
+        gs.addErrorMessage(
+            'Doctor is fully booked for the selected date. Please choose another doctor or date.'
+        );
+       // gs.addInfoMessage('BR[14 BLOCK]: count >= maxAllowed → BLOCKING SAVE');
+        current.doctor = '';
+        current.setAbortAction(true);
+        return;
+    }
+
+   // gs.addInfoMessage('BR[14 PASS]: count < maxAllowed → ALLOW SAVE');
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 11:20:26</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a1cd0d0983067650cf02faa6feaad3b6</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>MAX APPOINTMENTS PER DOCTOR</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_a1cd0d0983067650cf02faa6feaad3b6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-27 16:52:51</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=a1cd0d0983067650cf02faa6feaad3b6"/>
+</record_update>

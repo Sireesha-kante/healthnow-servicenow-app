@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.appointment-block {
+  background: #f9fafb;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.medical-card {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.empty {
+  color: #6b7280;
+  font-style: italic;
+}
+.medical-image {
+  max-width: 420px;       
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+.patient-name {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>medical_history___patient_view</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Medical History – Patient View</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  data.appointments = [];
+
+  // 1️⃣ Find patient
+  var patientId = '';
+  var p = new GlideRecord('x_1597707_healthno_patient');
+  p.addQuery('patient_name', gs.getUserID());
+  p.query();
+  if (p.next())
+    patientId = p.sys_id.toString();
+
+  // 2️⃣ Get appointments
+  var apptGR = new GlideRecord('x_1597707_healthno_appointment');
+  apptGR.addQuery('patient_name', patientId);
+  apptGR.orderByDesc('appointment_date_time');
+  apptGR.query();
+
+  while (apptGR.next()) {
+
+    var appointment = {
+      sys_id: apptGR.sys_id.toString(),
+      number: apptGR.number.toString(),
+      date: apptGR.appointment_date_time.getDisplayValue(),
+      doctor: apptGR.doctor.getDisplayValue(),
+      records: []
+    };
+
+    // 3️⃣ Get medical history for appointment
+    var medGR = new GlideRecord('x_1597707_healthno_medical_history');
+    medGR.addQuery('apppointment_id', apptGR.sys_id); // triple-p as per field
+    medGR.query();
+
+    while (medGR.next()) {
+      appointment.records.push({
+        sys_id: medGR.sys_id.toString(),
+        number: medGR.number.toString(),
+        created_on: medGR.sys_created_on.getDisplayValue(),
+        created_by: medGR.sys_created_by.toString(),
+         patient: medGR.getDisplayValue('patient'),
+        // ✅ IMAGE FIELD attachment sys_ids
+        lab_report_id: medGR.getValue('lab_reports'),
+        prescription_id: medGR.getValue('prescription')
+      });
+    }
+
+    data.appointments.push(appointment);
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:06:53</sys_created_on>
+        <sys_id>ee47b536839af610cf02faa6feaad34a</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>Medical History – Patient View</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_ee47b536839af610cf02faa6feaad34a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 16:02:30</sys_updated_on>
+        <template><![CDATA[<h2 class="page-title">Medical History</h2>
+
+<div class="appointment-block"
+     ng-repeat="a in c.data.appointments">
+
+  <h3>
+    {{a.number}} — {{a.date}}
+  </h3>
+  <p>Doctor: {{a.doctor}}</p>
+
+  <div class="empty"
+       ng-if="!a.records.length">
+    No medical records for this appointment.
+  </div>
+
+  <div class="medical-card"
+       ng-repeat="r in a.records">
+
+    <h4>Medical Record {{r.number}}</h4>
+    <small>Created: {{r.created_on}} by {{r.created_by}}</small>
+
+    <!-- ✅ Patient field -->
+    <p class="patient-name">
+      <strong>Patient:</strong> {{r.patient}}
+    </p>
+
+    <h5>Lab Reports</h5>
+    <div ng-if="r.lab_report_id">
+      <img
+        ng-src="/sys_attachment.do?sys_id={{r.lab_report_id}}"
+        class="medical-image">
+    </div>
+
+    <h5>Prescription</h5>
+    <div ng-if="r.prescription_id">
+      <img
+        ng-src="/sys_attachment.do?sys_id={{r.prescription_id}}"
+        class="medical-image">
+    </div>
+
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>ee47b536839af610cf02faa6feaad34a</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 11:06:53</sys_created_on>
+        <sys_id>a647b536839af610cf02faa6feaad34f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 11:06:53</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

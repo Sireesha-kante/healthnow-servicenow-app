@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">01c6bdbf83353e10cf02faa6feaad399</sp_column>
+        <sp_widget display_value="HTML">8679ef89cb21120000f8d856634c9c4f</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-22 10:42:44</sys_created_on>
+        <sys_id>b9f1fad483c63250cf02faa6feaad33c</sys_id>
+        <sys_mod_count>24</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_instance_b9f1fad483c63250cf02faa6feaad33c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-08 19:12:20</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"html": {
+		"value": "<!-- RETURNING PATIENT ACCESS STRIP -->\r\n<div style=\"width: 100%; padding: 56px 0; background: linear-gradient(135deg, #1f6fa5, #4fbfa0); position: relative; overflow: hidden;\"><!-- Soft Pattern Layer -->\r\n<div style=\"position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 28px 28px; opacity: 0.35;\">&nbsp;</div>\r\n<!-- Content -->\r\n<div style=\"position: relative; max-width: 1100px; margin: 0 auto; padding: 0 24px; font-family: 'Segoe UI', Arial, sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;\"><!-- Left Text -->\r\n<div style=\"max-width: 620px; color: #ffffff;\">\r\n<h2 style=\"margin: 0; font-size: 26px; font-weight: 600;\">Already a HealthNow patient?</h2>\r\n<p style=\"margin-top: 10px; font-size: 15px; line-height: 1.6; opacity: 0.95;\">Access your secure dashboard to manage appointments, review medical records, and track your healthcare journey.</p>\r\n</div>\r\n<!-- CTA -->\r\n<div><a style=\"display: inline-flex; align-items: center; gap: 10px; padding: 14px 34px; background: #ffffff; color: #0f4c81; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 40px; box-shadow: 0 10px 22px rgba(0,0,0,0.25); transition: transform 0.2s ease, box-shadow 0.2s ease;\" href=\"?id=patient_dashboard\"> ]]>🔐<![CDATA[ Go to My Dashboard </a></div>\r\n</div>\r\n</div>",
+		"displayValue": "<!-- RETURNING PATIENT ACCESS STRIP -->\n<div style=\"width: 100%; padding: 56px 0; background: linear-gradient(135deg, #1f6fa5, #4fbfa0); position: relative; overflow: hidden;\"><!-- Soft Pattern Layer -->\n<div style=\"position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 28px 28px; opacity: 0.35;\">&nbsp;</div>\n<!-- Content -->\n<div style=\"position: relative; max-width: 1100px; margin: 0 auto; padding: 0 24px; font-family: 'Segoe UI', Arial, sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;\"><!-- Left Text -->\n<div style=\"max-width: 620px; color: #ffffff;\">\n<h2 style=\"margin: 0; font-size: 26px; font-weight: 600;\">Already a HealthNow patient?</h2>\n<p style=\"margin-top: 10px; font-size: 15px; line-height: 1.6; opacity: 0.95;\">Access your secure dashboard to manage appointments, review medical records, and track your healthcare journey.</p>\n</div>\n<!-- CTA -->\n<div><a style=\"display: inline-flex; align-items: center; gap: 10px; padding: 14px 34px; background: #ffffff; color: #0f4c81; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 40px; box-shadow: 0 10px 22px rgba(0,0,0,0.25); transition: transform 0.2s ease, box-shadow 0.2s ease;\" href=\"?id=patient_dashboard\"> ]]>🔐<![CDATA[ Go to My Dashboard </a></div>\n</div>\n</div>"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=b9f1fad483c63250cf02faa6feaad33c"/>
+</record_update>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section action="DELETE" caption="" section_id="2db23d4a83613250cf02faa6feaad35e" sys_domain="global" table="x_1597707_healthno_x_healthnow_patient" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:21</sys_created_on>
+            <sys_id>b5b2358a83613250cf02faa6feaad3c0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:21</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>patient_id</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:21</sys_created_on>
+            <sys_id>71b2358a83613250cf02faa6feaad3c1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:21</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>first_name</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:21</sys_created_on>
+            <sys_id>3db2358a83613250cf02faa6feaad3c1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:21</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>date_of_birth</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+            <sys_id>f5b2358a83613250cf02faa6feaad3c2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+            <sys_id>b1b2358a83613250cf02faa6feaad3c3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>last_name</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+            <sys_id>7db2358a83613250cf02faa6feaad3c3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>contact</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+            <sys_id>39b2358a83613250cf02faa6feaad3c4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>email</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+            <sys_id>f1b2358a83613250cf02faa6feaad3c5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+            <sys_id>bdb2358a83613250cf02faa6feaad3c5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="DELETE">
+            <caption/>
+            <header>false</header>
+            <name>x_1597707_healthno_x_healthnow_patient</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-02 20:04:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2db23d4a83613250cf02faa6feaad35e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1597707_healthno_x_healthnow_patient</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+            <sys_update_name>sys_ui_section_2db23d4a83613250cf02faa6feaad35e</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-02 20:04:21</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_ui_section_2db23d4a83613250cf02faa6feaad35e</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_section caption="" section_id="2db23d4a83613250cf02faa6feaad35e" sys_domain="global" table="x_1597707_healthno_x_healthnow_patient" version="3" view=""><sys_ui_element action="INSERT_OR_UPDATE"><element>.begin_split</element><position>0</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:21</sys_created_on><sys_id>b5b2358a83613250cf02faa6feaad3c0</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:21</sys_updated_on><sys_user/><type>.begin_split</type></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>patient_id</element><position>1</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:21</sys_created_on><sys_id>71b2358a83613250cf02faa6feaad3c1</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:21</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>first_name</element><position>2</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:21</sys_created_on><sys_id>3db2358a83613250cf02faa6feaad3c1</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:21</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>date_of_birth</element><position>3</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:22</sys_created_on><sys_id>f5b2358a83613250cf02faa6feaad3c2</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:22</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>.split</element><position>4</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:22</sys_created_on><sys_id>b1b2358a83613250cf02faa6feaad3c3</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:22</sys_updated_on><sys_user/><type>.split</type></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>last_name</element><position>5</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:22</sys_created_on><sys_id>7db2358a83613250cf02faa6feaad3c3</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:22</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>contact</element><position>6</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:22</sys_created_on><sys_id>39b2358a83613250cf02faa6feaad3c4</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:22</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>email</element><position>7</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:22</sys_created_on><sys_id>f1b2358a83613250cf02faa6feaad3c5</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:22</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>.end_split</element><position>8</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:22</sys_created_on><sys_id>bdb2358a83613250cf02faa6feaad3c5</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="x_1597707_healthno_x_healthnow_patient" sys_domain="global" view="Default view">2db23d4a83613250cf02faa6feaad35e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:22</sys_updated_on><sys_user/><type>.end_split</type></sys_ui_element><sys_ui_section action="INSERT_OR_UPDATE"><caption/><header>false</header><name>x_1597707_healthno_x_healthnow_patient</name><roles/><sys_class_name>sys_ui_section</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 20:04:21</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>2db23d4a83613250cf02faa6feaad35e</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_1597707_healthno_x_healthnow_patient</sys_name><sys_overrides/><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_update_name>sys_ui_section_2db23d4a83613250cf02faa6feaad35e</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 20:04:21</sys_updated_on><sys_user/><title>true</title><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_section></sys_ui_section></record_update>]]></payload>
+        <payload_hash>-31876412</payload_hash>
+        <record_name>Patient</record_name>
+        <reverted_from/>
+        <source>fffe698283613250cf02faa6feaad39c</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-02 20:04:22</sys_created_on>
+        <sys_id>7db2358a83613250cf02faa6feaad3c9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ae0aa832e0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-02 20:04:22</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>71b2358ac961325095e08e24b3b5aec9</update_guid>
+        <update_guid_history>71b2358ac961325095e08e24b3b5aec9:-31876412,69b2358a4861325042446dda7e75f9bf:-1074053395</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-02 20:09:59</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>0934aede35304f2d81a2bc7f7fd8f1f9</sys_id>
+        <sys_metadata>2db23d4a83613250cf02faa6feaad35e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1597707_healthno_x_healthnow_patient</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent display_value="">bb5fe5c283613250cf02faa6feaad37b</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_ui_section_2db23d4a83613250cf02faa6feaad35e</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_2db23d4a83613250cf02faa6feaad35e">7db2358a83613250cf02faa6feaad3c9</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-02 20:09:59</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

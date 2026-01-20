@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_visualization">
+    <par_visualization action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <certified>false</certified>
+        <description/>
+        <macroponent display_value="Vertical bar">23051643b7e03010097cb81cde11a910</macroponent>
+        <name>Patient – Appointments by Month</name>
+        <properties>{"configVersion":"23.0.0-ci-SNAPSHOT","yAxisHidden":false,"yAxisPosition":"bottom","yAxisShowGrid":true,"xAxisWrapLabels":false,"xAxisMaxLabelSize":100,"xAxisTruncationType":"end","yAxisStyle":"clean","showLegend":true,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"showDataLabels":false,"dataLabelPosition":"top","showStackedValues":"none","showOverlappingLabels":false,"newReporting":false,"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"sourceType":"table","tableOrViewName":"x_1597707_healthno_appointment","filterQuery":"patient_name.patient_nameDYNAMIC90d1921e5f510100a9ad2572f2b477fe","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4XzE1OTc3MDdfaGVhbHRobm9fYXBwb2ludG1lbnQxNzY4MTM0NTk3ODM1NzkzMzczMDUuMTQ2ODc4NTQ=","dataCategories":["trend","group","simple"],"label":"Appointment"}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"wrapTitle":false,"showHeaderSeparator":false,"headerTitle":"Patient – Appointments by Month","showBorder":true,"bareBorder":false,"telemetry":"null","showDataPassthrough":false,"metrics":[{"dataSource":"dGFibGV4XzE1OTc3MDdfaGVhbHRobm9fYXBwb2ludG1lbnQxNzY4MTM0NTk3ODM1NzkzMzczMDUuMTQ2ODc4NTQ=","id":"ZEdGaWJHVjRYekUxT1RjM01EZGZhR1ZoYkhSb2JtOWZZWEJ3YjJsdWRHMWxiblF4TnpZNE1UTTBOVGszT0RNMU56a3pNemN6TURVdU1UUTJPRGM0TlRRPTE3NjgxMzQ1OTc4MzY2OTAwOTk2MS4zNzkyMjQ1NA==","aggregateFunction":"COUNT","axisId":"primary","numberFormat":{"customFormat":true,"abbreviationEnabled":true,"numberInTooltipsEnabled":true},"dateFormat":{"customFormat":false},"stringFormat":{"customFormat":false}}],"groupBy":[{"groupBy":[{"dataSource":"dGFibGV4XzE1OTc3MDdfaGVhbHRobm9fYXBwb2ludG1lbnQxNzY4MTM0NTk3ODM1NzkzMzczMDUuMTQ2ODc4NTQ=","groupByField":"appointment_date_time","isRange":true,"isChoice":false,"isPaBucket":false}],"maxNumberOfGroups":"ALL","numberOfGroupsBasedOn":"NO_OF_GROUP_BASED_ON_PER_METRIC","showOthers":false,"disableRanges":false}],"sortBy":"value","sortByOrder":"desc","showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableCustomEmptyState":false,"emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","showMaximumRange":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"showChangeFrom":"previous","period":"M","dateFormat":"default","showDataTable":false,"chartVariation":"grouped","colorConfig":{"type":"singleColor","values":[{"color":"de699435d7033100b4964ebfae610331","metric":"ZEdGaWJHVjRYekUxT1RjM01EZGZhR1ZoYkhSb2JtOWZZWEJ3YjJsdWRHMWxiblF4TnpZNE1UTTBOVGszT0RNMU56a3pNemN6TURVdU1UUTJPRGM0TlRRPTE3NjgxMzQ1OTc4MzY2OTAwOTk2MS4zNzkyMjQ1NA=="}]},"filterConfigurations":[],"componentId":"f5zk90ip","filterPerMetric":[],"showDateRangeByDefault":false,"allowChangeDateRange":false,"scoreType":null,"allowAdditionalGroupByPerMetric":false}</properties>
+        <requested_by/>
+        <scheduled_count>0</scheduled_count>
+        <sys_class_name>par_visualization</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 12:29:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3937664c9e8d82e481e9fdcccd59e111</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Patient – Appointments by Month</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>par_visualization_3937664c9e8d82e481e9fdcccd59e111</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 12:49:49</sys_updated_on>
+        <type>Vertical bar</type>
+    </par_visualization>
+</record_update>

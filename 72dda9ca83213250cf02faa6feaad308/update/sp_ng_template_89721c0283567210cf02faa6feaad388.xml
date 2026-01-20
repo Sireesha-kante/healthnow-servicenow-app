@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_ng_template">
+    <sp_ng_template action="INSERT_OR_UPDATE">
+        <id>update_appointment_modal</id>
+        <sp_widget display_value="Patient Appointments List">9596c44283d27210cf02faa6feaad308</sp_widget>
+        <sys_class_name>sp_ng_template</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-08 19:51:53</sys_created_on>
+        <sys_id>89721c0283567210cf02faa6feaad388</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>update_appointment_modal</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_ng_template_89721c0283567210cf02faa6feaad388</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-08 19:51:53</sys_updated_on>
+        <template><![CDATA[<div class="form-group">
+  <label>Appointment Date & Time</label>
+  <input type="datetime-local"
+         class="form-control"
+         ng-model="data.dateValue">
+</div>
+
+<div class="form-group">
+  <label>Doctor</label>
+  <input class="form-control"
+         ng-model="data.doctor"
+         disabled>
+</div>
+
+<div class="form-group">
+  <label>Specialization</label>
+  <input class="form-control"
+         ng-model="data.specialization"
+         disabled>
+</div>
+]]></template>
+    </sp_ng_template>
+</record_update>

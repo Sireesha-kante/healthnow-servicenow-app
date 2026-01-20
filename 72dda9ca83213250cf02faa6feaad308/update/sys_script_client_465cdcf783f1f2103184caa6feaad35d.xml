@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field>existing_patient</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>on Existing Patient Click</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading || oldValue == newValue) {
+        return;
+    }
+
+    g_form.addInfoMessage('Existing patient changed' + newValue);
+
+    var email = g_form.getValue('email');
+    if (!email) {
+        g_form.showFieldMsg('email', 'Please enter email first', 'error');
+		return;
+    }
+
+    var ga = new GlideAjax('x_1597707_healthno.HealthNowPatientUtils');
+    ga.addParam('sysparm_name', 'getLastAppointmentDetails');
+    ga.addParam('sysparm_email', email);
+
+    ga.getXMLAnswer(function (response) {
+        g_form.addInfoMessage('GA response received');
+
+        if (!response) {
+            g_form.addInfoMessage('GA response empty');
+            return;
+        }
+
+        var data = JSON.parse(response);
+
+        if (!data.patientSysId) {
+            g_form.showFieldMsg('email', 'No existing patient found', 'error');
+            g_form.setValue('existing_patient', false);
+            return;
+        }
+
+        g_form.setValue('patient_name', data.patientSysId);
+        g_form.setValue('phone_number', data.phone_number);
+        g_form.setValue('address', data.address);
+        g_form.setValue('age', data.age);
+        g_form.setValue('gender', data.gender);
+        g_form.setValue('specialist', data.specialist);
+        g_form.setValue('doctor', data.doctor);
+    });
+}
+]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 10:46:30</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>465cdcf783f1f2103184caa6feaad35d</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>on Existing Patient Click</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_client_465cdcf783f1f2103184caa6feaad35d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-23 15:50:26</sys_updated_on>
+        <table>x_1597707_healthno_appointment</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

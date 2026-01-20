@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-02 20:13:16</sys_created_on>
+        <sys_id>9cc4398e83613250cf02faa6feaad319</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1597707_healthno_patient.x_1597707_healthno.user</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_security_acl display_value="x_1597707_healthno_patient">d0c4398e83613250cf02faa6feaad314</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_9cc4398e83613250cf02faa6feaad319</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-02 20:13:16</sys_updated_on>
+        <sys_user_role display_value="x_1597707_healthno.user" name="x_1597707_healthno.user">c3dd610283613250cf02faa6feaad3a4</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

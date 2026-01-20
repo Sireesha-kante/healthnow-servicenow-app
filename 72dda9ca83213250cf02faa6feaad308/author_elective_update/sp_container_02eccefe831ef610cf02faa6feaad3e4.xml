@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>Patient Dashboard - Container 5</name>
+        <order>5</order>
+        <semantic_tag/>
+        <sp_page display_value="hnpatient_dashboard">31a3830d83d27210cf02faa6feaad31c</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 12:41:20</sys_created_on>
+        <sys_id>02eccefe831ef610cf02faa6feaad3e4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Patient Dashboard - Container 5</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_container_02eccefe831ef610cf02faa6feaad3e4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 12:41:20</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sp_container_02eccefe831ef610cf02faa6feaad3e4</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>Patient Dashboard - Container 5</name><order>5</order><semantic_tag/><sp_page display_value="hnpatient_dashboard">31a3830d83d27210cf02faa6feaad31c</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-11 12:41:20</sys_created_on><sys_id>02eccefe831ef610cf02faa6feaad3e4</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Patient Dashboard - Container 5</sys_name><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_update_name>sp_container_02eccefe831ef610cf02faa6feaad3e4</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-11 12:41:20</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>7023792</payload_hash>
+        <record_name>Patient Dashboard - Container 5</record_name>
+        <reverted_from/>
+        <source>17c67a4683d6b210cf02faa6feaad3d2</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 12:41:20</sys_created_on>
+        <sys_id>c6eccefe831ef610cf02faa6feaad3e7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19bad1347480000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 12:41:20</sys_updated_on>
+        <type>Container</type>
+        <update_guid>c2eccefe541ef610d5f47670f40d28e6</update_guid>
+        <update_guid_history>c2eccefe541ef610d5f47670f40d28e6:7023792</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Patient Dashboard - Container 5">460d0632835ef610cf02faa6feaad377</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 12:41:54</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>2e158be185b84b8a816d211e3c183669</sys_id>
+        <sys_metadata>02eccefe831ef610cf02faa6feaad3e4</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Patient Dashboard - Container 5</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sp_container_02eccefe831ef610cf02faa6feaad3e4</sys_update_name>
+        <sys_update_version display_value="sp_container_02eccefe831ef610cf02faa6feaad3e4">c6eccefe831ef610cf02faa6feaad3e7</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 12:41:54</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">49b67d7f83353e10cf02faa6feaad3fd</sp_column>
+        <sp_widget display_value="HTML">8679ef89cb21120000f8d856634c9c4f</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 17:07:13</sys_created_on>
+        <sys_id>16c6fdbf83353e10cf02faa6feaad31e</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_instance_16c6fdbf83353e10cf02faa6feaad31e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-08 19:10:01</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"html": {
+		"value": "<div style=\"width: 100%; height: 340px; background-image: url('/hospital.jpg'); background-size: cover; background-position: center; position: relative; font-family: 'Segoe UI', Arial, sans-serif;\"><!-- Dark Overlay -->\r\n<div style=\"position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(                to right,                rgba(0, 90, 150, 0.85),                rgba(0, 150, 120, 0.75)              );\">&nbsp;</div>\r\n<!-- Banner Content -->\r\n<div style=\"position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 60px; color: #ffffff; max-width: 1200px;\">\r\n<h1 style=\"font-size: 44px; font-weight: bold; margin: 0 0 12px 0; letter-spacing: 0.5px;\">Welcome to HealthCare Portal</h1>\r\n<p style=\"font-size: 18px; max-width: 520px; line-height: 1.6; margin: 0 0 18px 0; opacity: 0.95;\">Book appointments, manage follow-ups, and access your healthcare services with ease and confidence.</p>\r\n<!-- Filler Info Section -->\r\n<div style=\"display: flex; gap: 24px; margin-top: 10px; font-size: 16px; opacity: 0.95;\">\r\n<div>]]>🩺<![CDATA[ Easy Appointment Booking</div>\r\n<div>]]>📋<![CDATA[ Digital Medical Records</div>\r\n<div>⏱ Quick Consultations</div>\r\n</div>\r\n<!-- Trust Line -->\r\n<div style=\"margin-top: 28px; font-size: 14px; opacity: 0.85; display: flex; gap: 20px;\">✔ 24&times;7 Care ✔ Trusted Doctors ✔ Secure Records</div>\r\n</div>\r\n</div>",
+		"displayValue": "<div style=\"width: 100%; height: 340px; background-image: url('/hospital.jpg'); background-size: cover; background-position: center; position: relative; font-family: 'Segoe UI', Arial, sans-serif;\"><!-- Dark Overlay -->\n<div style=\"position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(                to right,                rgba(0, 90, 150, 0.85),                rgba(0, 150, 120, 0.75)              );\">&nbsp;</div>\n<!-- Banner Content -->\n<div style=\"position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 60px; color: #ffffff; max-width: 1200px;\">\n<h1 style=\"font-size: 44px; font-weight: bold; margin: 0 0 12px 0; letter-spacing: 0.5px;\">Welcome to HealthCare Portal</h1>\n<p style=\"font-size: 18px; max-width: 520px; line-height: 1.6; margin: 0 0 18px 0; opacity: 0.95;\">Book appointments, manage follow-ups, and access your healthcare services with ease and confidence.</p>\n<!-- Filler Info Section -->\n<div style=\"display: flex; gap: 24px; margin-top: 10px; font-size: 16px; opacity: 0.95;\">\n<div>]]>🩺<![CDATA[ Easy Appointment Booking</div>\n<div>]]>📋<![CDATA[ Digital Medical Records</div>\n<div>⏱ Quick Consultations</div>\n</div>\n<!-- Trust Line -->\n<div style=\"margin-top: 28px; font-size: 14px; opacity: 0.85; display: flex; gap: 20px;\">✔ 24&times;7 Care ✔ Trusted Doctors ✔ Secure Records</div>\n</div>\n</div>"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=16c6fdbf83353e10cf02faa6feaad31e"/>
+</record_update>

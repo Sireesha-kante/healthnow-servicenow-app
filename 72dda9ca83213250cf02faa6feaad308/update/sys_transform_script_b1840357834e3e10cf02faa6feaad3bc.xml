@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_transform_script">
+    <sys_transform_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <map display_value="add doctor role to doctors">875443df83ca3e10cf02faa6feaad3bb</map>
+        <order>100</order>
+        <script><![CDATA[(function runTransformScript(source, map, log, target /*undefined onStart*/ ) {
+var doctorRole ='x_1597707_healthno.doctor';
+
+var checkRole = new GlideRecord('sys_user_role');
+checkRole.addQuery('name',doctorRole );
+checkRole.query();
+if(!checkRole.next()){
+	log.error('role not found'+ doctorRole);
+	ignore = true;
+	return;
+}
+
+var user = new GlideRecord('sys_user');
+user.addQuery('user_name', source.u_doctor_name);
+user.query();
+if(!user.next()){
+	log.error('user not found'+ source.u_doctor_name);
+	ignore = true;
+	return;
+}
+
+var addRole = new GlideRecord('sys_user_has_role');
+addRole.addQuery('user', user.sys_id);
+addRole.addQuery('role', checkRole.sys_id);
+addRole.query();
+if(addRole.next()){
+	log.error('user not have role' );
+	ignore =true;
+	return;
+}
+target.user=user.sys_id;
+target.role=checkRole.sys_id;
+
+	// Add your code here
+
+})(source, map, log, target);]]></script>
+        <sys_class_name>sys_transform_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-31 19:59:36</sys_created_on>
+        <sys_id>b1840357834e3e10cf02faa6feaad3bc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>onBefore</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_transform_script_b1840357834e3e10cf02faa6feaad3bc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-31 19:59:36</sys_updated_on>
+        <when>onBefore</when>
+    </sys_transform_script>
+</record_update>

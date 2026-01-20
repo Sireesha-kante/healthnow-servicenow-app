@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1597707_healthno.PatientAuthUtil</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>PatientAuthUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var PatientAuthUtil = Class.create();
+PatientAuthUtil.prototype = {
+    initialize: function() {},
+
+    loginPatient: function(name, phone) {
+
+        var gr = new GlideRecord('x_1597707_healthno_appointment');
+        gr.addQuery('phone_number', phone);
+        gr.query();
+
+        if (gr.next()) {
+            gs.getSession().putClientData('patientname', gr.sys_id.toString());
+            return { status: 'success' };
+        }
+
+        gr.initialize();
+        gr.u_name = name;
+        gr.u_phone = phone;
+        gr.insert();
+
+        gs.getSession().putClientData('patientname', gr.sys_id.toString());
+        return { status: 'created' };
+    },
+
+    type: 'PatientAuthUtil'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-06 05:43:28</sys_created_on>
+        <sys_id>993df64d83927210cf02faa6feaad3da</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>PatientAuthUtil</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_include_993df64d83927210cf02faa6feaad3da</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 05:53:43</sys_updated_on>
+    </sys_script_include>
+</record_update>

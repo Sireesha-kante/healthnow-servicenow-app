@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="aff508fb8331f2103184caa6feaad37a" extends="sys_import_set_row" label="Demo Patients" max_length="40" name="x_1597707_healthno_demo_patients" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=status_active" label="status_active" max_length="40" name="u_status_active" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=last_name" label="last_name" max_length="40" name="u_last_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=patient_name" label="patient_name" max_length="40" name="u_patient_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=email" label="email" max_length="40" name="u_email" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=primary_doctor" label="primary_doctor" max_length="40" name="u_primary_doctor" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=updates" label="updates" max_length="40" name="u_updates" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=updated_by" label="updated_by" max_length="40" name="u_updated_by" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=age" label="age" max_length="40" name="u_age" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=date_of_birth" label="date_of_birth" max_length="40" name="u_date_of_birth" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=created_by" label="created_by" max_length="40" name="u_created_by" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=first_name" label="first_name" max_length="40" name="u_first_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=address" label="address" max_length="40" name="u_address" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=created" label="created" max_length="40" name="u_created" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=contact" label="contact" max_length="40" name="u_contact" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=updated" label="updated" max_length="40" name="u_updated" type="string"/>
+    </element>
+</database>

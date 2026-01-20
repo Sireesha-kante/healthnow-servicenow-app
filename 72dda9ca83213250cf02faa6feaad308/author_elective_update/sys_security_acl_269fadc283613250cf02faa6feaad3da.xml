@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="DELETE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>false</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description>Default access control on x_1597707_healthno_x_healthnow_patient</description>
+        <local_or_existing>Local</local_or_existing>
+        <name>x_1597707_healthno_x_healthnow_patient</name>
+        <operation display_value="delete">delete</operation>
+        <script/>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-02 19:50:46</sys_created_on>
+        <sys_id>269fadc283613250cf02faa6feaad3da</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1597707_healthno_x_healthnow_patient</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_security_acl_269fadc283613250cf02faa6feaad3da</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-02 19:50:46</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_security_acl_269fadc283613250cf02faa6feaad3da</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl"><sys_security_acl action="INSERT_OR_UPDATE"><active>true</active><admin_overrides>true</admin_overrides><advanced>false</advanced><applies_to/><condition/><controlled_by_refs/><decision_type>allow</decision_type><description>Default access control on x_1597707_healthno_x_healthnow_patient</description><local_or_existing>Local</local_or_existing><name>x_1597707_healthno_x_healthnow_patient</name><operation display_value="delete">delete</operation><script/><security_attribute/><sys_class_name>sys_security_acl</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-02 19:50:46</sys_created_on><sys_id>269fadc283613250cf02faa6feaad3da</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_1597707_healthno_x_healthnow_patient</sys_name><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_update_name>sys_security_acl_269fadc283613250cf02faa6feaad3da</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-02 19:50:46</sys_updated_on><type display_value="record">record</type></sys_security_acl></record_update>]]></payload>
+        <payload_hash>1952437986</payload_hash>
+        <record_name>x_1597707_healthno_x_healthnow_patient</record_name>
+        <reverted_from/>
+        <source>fffe698283613250cf02faa6feaad39c</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-02 19:50:46</sys_created_on>
+        <sys_id>a29fadc283613250cf02faa6feaad3df</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ae09e0fa60000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-02 19:50:46</sys_updated_on>
+        <type>Access Control</type>
+        <update_guid>ae9fadc21e6132506ef500015c0e0fdd</update_guid>
+        <update_guid_history>ae9fadc21e6132506ef500015c0e0fdd:1952437986</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-02 20:09:58</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl">sys_security_acl</sys_db_object>
+        <sys_id>802bd42250b149c6822ded754ffbff64</sys_id>
+        <sys_metadata>269fadc283613250cf02faa6feaad3da</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1597707_healthno_x_healthnow_patient</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent display_value="">e29fadc283613250cf02faa6feaad3e6</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_security_acl_269fadc283613250cf02faa6feaad3da</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_269fadc283613250cf02faa6feaad3da">a29fadc283613250cf02faa6feaad3df</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-02 20:09:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

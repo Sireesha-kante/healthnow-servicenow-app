@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-15 19:07:29</sys_created_on>
+        <sys_id>9b526c5683793210cf02faa6feaad386</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>HealthNowDoctorUtils.public</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_security_acl display_value="HealthNowDoctorUtils">db52a85683793210cf02faa6feaad3a0</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_9b526c5683793210cf02faa6feaad386</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 16:42:58</sys_updated_on>
+        <sys_user_role display_value="public" name="public">b0593b350a0a0aa7001d689e4542dc28</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_security_acl_role_9b526c5683793210cf02faa6feaad386</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-15 19:07:29</sys_created_on><sys_id>9b526c5683793210cf02faa6feaad386</sys_id><sys_mod_count>2</sys_mod_count><sys_name>HealthNowDoctorUtils.public</sys_name><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_security_acl display_value="HealthNowDoctorUtils">db52a85683793210cf02faa6feaad3a0</sys_security_acl><sys_update_name>sys_security_acl_role_9b526c5683793210cf02faa6feaad386</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-10 16:42:58</sys_updated_on><sys_user_role display_value="public" name="public">b0593b350a0a0aa7001d689e4542dc28</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>703567481</payload_hash>
+        <record_name>HealthNowDoctorUtils.public</record_name>
+        <reverted_from/>
+        <source>17c67a4683d6b210cf02faa6feaad3d2</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-10 16:42:59</sys_created_on>
+        <sys_id>b39a7dee831e7610cf02faa6feaad3bf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ba8ca266b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 16:42:59</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>f39a7dee281e7610e18e47deb87478be</update_guid>
+        <update_guid_history>f39a7dee281e7610e18e47deb87478be:703567481,367afdeed11e76103ed7957ca3149b31:-1248458730,5b526c5666793210c3daa2e9f81bc38c:-632041767</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="HealthNowDoctorUtils.public">8bfa3162835e7610cf02faa6feaad32d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-10 16:44:34</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>29605f29e3a141518b8690827fab1579</sys_id>
+        <sys_metadata>9b526c5683793210cf02faa6feaad386</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HealthNowDoctorUtils.public</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_9b526c5683793210cf02faa6feaad386</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_9b526c5683793210cf02faa6feaad386">b39a7dee831e7610cf02faa6feaad3bf</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 16:44:34</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
