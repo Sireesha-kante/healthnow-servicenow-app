@@ -52,7 +52,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-12-03 21:06:20</sys_created_on>
-        <sys_id>db7a4b5a8369b250cf02faa6feaad30d</sys_id>
         <sys_name>Doctor Id</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field>existing_patient</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Select Doctor</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading)
+        return;
+
+    if (newValue == 'true') {
+        // Existing patient → allow doctor selection
+        g_form.setVisible('doctor', true);
+        g_form.clearValue('doctor');
+    } else {
+        // New patient → system assigns doctor
+        g_form.setVisible('doctor', false);
+        g_form.clearValue('doctor');
+    }
+}
+]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-15 14:52:48</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>46c72f0683b13210cf02faa6feaad369</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Select Doctor</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_client_46c72f0683b13210cf02faa6feaad369</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-15 14:52:48</sys_updated_on>
+        <table>x_1597707_healthno_appointment</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_script_client_46c72f0683b13210cf02faa6feaad369</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description/&gt;&lt;field&gt;existing_patient&lt;/field&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Select Doctor&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading)
+        return;
+
+    if (newValue == 'true') {
+        // Existing patient → allow doctor selection
+        g_form.setVisible('doctor', true);
+        g_form.clearValue('doctor');
+    } else {
+        // New patient → system assigns doctor
+        g_form.setVisible('doctor', false);
+        g_form.clearValue('doctor');
+    }
+}
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-15 14:52:48&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;46c72f0683b13210cf02faa6feaad369&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Select Doctor&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="HealthNow" source="x_1597707_healthno"&gt;72dda9ca83213250cf02faa6feaad308&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="HealthNow"&gt;72dda9ca83213250cf02faa6feaad308&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_46c72f0683b13210cf02faa6feaad369&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-15 14:52:48&lt;/sys_updated_on&gt;&lt;table&gt;x_1597707_healthno_appointment&lt;/table&gt;&lt;type&gt;onChange&lt;/type&gt;&lt;ui_type&gt;10&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>2115171764</payload_hash>
+        <record_name>Select Doctor</record_name>
+        <reverted_from/>
+        <source>fffe698283613250cf02faa6feaad39c</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-15 14:52:48</sys_created_on>
+        <sys_id>fc18eb0683b13210cf02faa6feaad36a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b227ff1a10000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-15 14:52:48</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>f818eb0639b132102057523a68a6cf69</update_guid>
+        <update_guid_history>f818eb0639b132102057523a68a6cf69:2115171764</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 20:52:05</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>22b9b037fc95435a9c160cf2f7301e64</sys_id>
+        <sys_metadata>46c72f0683b13210cf02faa6feaad369</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Select Doctor</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent display_value="Appointment">020368d283a57250cf02faa6feaad367</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_script_client_46c72f0683b13210cf02faa6feaad369</sys_update_name>
+        <sys_update_version display_value="sys_script_client_46c72f0683b13210cf02faa6feaad369">fc18eb0683b13210cf02faa6feaad36a</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 20:52:05</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

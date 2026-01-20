@@ -54,98 +54,135 @@
 };
 ]]></client_script>
         <controller_as>c</controller_as>
-        <css>.page-title {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  color:#000249;
-  text-align : center;
-}
-
-.appointment-card {
-  display: flex;
-  justify-content: space-between;
-  background: #fff;
-  padding: 16px;
-  margin-bottom: 12px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.info strong {
-  font-size: 16px;
-}
-
-.status {
-  font-size: 12px;
-  color: #2563eb;
-  font-weight: 600;
-}
-
-.actions .btn {
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-}
-
-.update {
-  background: #2563eb;
-  color: white;
-  margin-right: 8px;
-}
-
-.cancel {
-  background: #ef4444;
-  color: white;
-}
-
-@media print {
-  body * {
-    visibility: hidden;
-  }
-
-  .print-area, .print-area * {
-    visibility: visible;
-  }
-
-  .print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
-}
-
-/* Status base */
-.status {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  display: inline-block;
-}
-
-/* Future / Confirmed - Blue */
-.status-upcoming {
-  background: #e0edff;
-  color: #1d4ed8;
-}
-
-/* Completed - Green */
-.status-completed {
-  background: #dcfce7;
-  color: #166534;
-}
-
-/* Cancelled - Red */
-.status-cancelled {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-
-
+        <css>.page-title {&#13;
+  font-size: 22px;&#13;
+  font-weight: 700;&#13;
+  margin-bottom: 16px;&#13;
+  color:#000249;&#13;
+  text-align : center;&#13;
+}&#13;
+&#13;
+.appointment-card {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  background: #fff;&#13;
+  padding: 16px;&#13;
+  margin-bottom: 12px;&#13;
+  border-radius: 10px;&#13;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);&#13;
+}&#13;
+&#13;
+.info strong {&#13;
+  font-size: 16px;&#13;
+}&#13;
+&#13;
+.status {&#13;
+  font-size: 12px;&#13;
+  color: #2563eb;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.actions .btn {&#13;
+  padding: 6px 14px;&#13;
+  border-radius: 6px;&#13;
+  border: none;&#13;
+  cursor: pointer;&#13;
+}&#13;
+&#13;
+.update {&#13;
+  background: #2563eb;&#13;
+  color: white;&#13;
+  margin-right: 8px;&#13;
+}&#13;
+&#13;
+.cancel {&#13;
+  background: #ef4444;&#13;
+  color: white;&#13;
+}&#13;
+&#13;
+@media print {&#13;
+  body * {&#13;
+    visibility: hidden;&#13;
+  }&#13;
+&#13;
+  .print-area, .print-area * {&#13;
+    visibility: visible;&#13;
+  }&#13;
+&#13;
+  .print-area {&#13;
+    position: absolute;&#13;
+    left: 0;&#13;
+    top: 0;&#13;
+    width: 100%;&#13;
+  }&#13;
+}&#13;
+&#13;
+/* Status base */&#13;
+.status {&#13;
+  font-size: 12px;&#13;
+  font-weight: 700;&#13;
+  padding: 4px 10px;&#13;
+  border-radius: 999px;&#13;
+  display: inline-block;&#13;
+}&#13;
+&#13;
+/* Future / Confirmed - Blue */&#13;
+.status-upcoming {&#13;
+  background: #e0edff;&#13;
+  color: #1d4ed8;&#13;
+}&#13;
+&#13;
+/* Completed - Green */&#13;
+.status-completed {&#13;
+  background: #dcfce7;&#13;
+  color: #166534;&#13;
+}&#13;
+&#13;
+/* Cancelled - Red */&#13;
+.status-cancelled {&#13;
+  background: #fee2e2;&#13;
+  color: #991b1b;&#13;
+}&#13;
+/* Empty state wrapper */&#13;
+.empty-wrapper {&#13;
+  display: flex;&#13;
+  justify-content: center;&#13;
+  margin-top: 40px;&#13;
+}&#13;
+&#13;
+/* Empty state card */&#13;
+.empty-card {&#13;
+  background: #ffffff;&#13;
+  padding: 40px 50px;&#13;
+  border-radius: 14px;&#13;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);&#13;
+  text-align: center;&#13;
+  max-width: 420px;&#13;
+}&#13;
+&#13;
+/* Icon */&#13;
+.empty-icon {&#13;
+  font-size: 40px;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+/* Title */&#13;
+.empty-card h3 {&#13;
+  margin: 10px 0;&#13;
+  color: #000249;&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+/* Text */&#13;
+.empty-card p {&#13;
+  margin: 6px 0;&#13;
+  color: #555;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+&#13;
+&#13;
 </css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -162,101 +199,128 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function () {
+        <script><![CDATA[(function() {
 
-  data.appointments = [];
+    data.appointments = [];
+    data.hasAppointments = false;
+    data.noPatient = false;
 
-  // 1️⃣ Resolve patient record for logged-in user
-  var patientId = '';
-  var patientGR = new GlideRecord('x_1597707_healthno_patient');
+    // 1️⃣ Resolve patient record for logged-in user
+    var patientId = '';
+    var patientGR = new GlideRecord('x_1597707_healthno_patient');
 
-  // patient_name → sys_user reference
-  patientGR.addQuery('patient_name', gs.getUserID());
-  patientGR.query();
+    // patient_name → sys_user reference
+    patientGR.addQuery('patient_name', gs.getUserID());
+    patientGR.query();
 
-  if (!patientGR.next()) {
-    // Logged-in user has no patient record
-    return;
-  }
+    if (!patientGR.next()) {
+        // Logged-in user has no patient record
+		data.noPatient = true;
 
-  patientId = patientGR.sys_id.toString();
+        return;
+    }
 
-  // 2️⃣ Fetch appointments for this patient
-  var apptGR = new GlideRecord('x_1597707_healthno_appointment');
+    patientId = patientGR.sys_id.toString();
 
-  // patient_name → patient reference
-  apptGR.addQuery('patient_name', patientId);
-  apptGR.orderByDesc('appointment_date_time');
-  apptGR.query();
+    // 2️⃣ Fetch appointments for this patient
+    var apptGR = new GlideRecord('x_1597707_healthno_appointment');
 
-  while (apptGR.next()) {
-    data.appointments.push({
-      sys_id: apptGR.sys_id.toString(),
-      number: apptGR.number.toString(),
-      patient: apptGR.patient_name.getDisplayValue(),
-      phone: apptGR.phone_number.toString(),
-      email: apptGR.email.toString(),
-      age: apptGR.age.toString(),
-      gender: apptGR.gender.getDisplayValue(),
-      address: apptGR.address.toString(),
-      specialist: apptGR.specialist.getDisplayValue(),
-      doctor: apptGR.doctor.getDisplayValue(),
-      priority: apptGR.priority.getDisplayValue(),
-      dateDisplay: apptGR.appointment_date_time.getDisplayValue(),
-      status: apptGR.status.toString()
-    });
-  }
+    // patient_name → patient reference
+    apptGR.addQuery('patient_name', patientId);
+    apptGR.orderByDesc('appointment_date_time');
+    apptGR.query();
 
-})();
-]]></script>
+    while (apptGR.next()) {
+        data.hasAppointments = true;
+        data.appointments.push({
+            sys_id: apptGR.sys_id.toString(),
+            number: apptGR.number.toString(),
+            patient: apptGR.patient_name.getDisplayValue(),
+            phone: apptGR.phone_number.toString(),
+            email: apptGR.email.toString(),
+            age: apptGR.age.toString(),
+            gender: apptGR.gender.getDisplayValue(),
+            address: apptGR.address.toString(),
+            specialist: apptGR.specialist.getDisplayValue(),
+            doctor: apptGR.doctor.getDisplayValue(),
+            priority: apptGR.priority.getDisplayValue(),
+            dateDisplay: apptGR.appointment_date_time.getDisplayValue(),
+            status: apptGR.status.toString()
+        });
+    }
+
+})();]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-11 10:41:53</sys_created_on>
         <sys_id>1aa0753a835af610cf02faa6feaad3bc</sys_id>
-        <sys_mod_count>15</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>Patient All Appointments list</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_1aa0753a835af610cf02faa6feaad3bc</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-11 11:24:24</sys_updated_on>
+        <sys_updated_on>2026-01-11 14:56:13</sys_updated_on>
         <template><![CDATA[<div>
-<h2 class="page-title">
-  My Appointments
-</h2>
 
-<div class="appointment-card"
-     ng-repeat="a in c.data.appointments track by a.sys_id">
+  <h2 class="page-title">My Appointments</h2>
 
-  <div class="info">
-    <b> Doctor: {{a.doctor}}</b><br>
-    <b> Specialization: {{a.special}}</b><br>
-     Appointment Date & Time :<strong> '{{a.dateDisplay}} '</strong><br>
-  <b>
-  <span class="status"
-        ng-class="{
-          'status-upcoming': a.status == 'Scheduled' || a.status == 'Confirmed',
-          'status-completed': a.status == 'Completed',
-          'status-cancelled': a.status == 'Cancelled'
-        }">
-    {{a.status}}
-  </span>
-</b>
+  <!-- ]]>🔴<![CDATA[ No patient record -->
+  <div ng-if="c.data.noPatient" class="empty-wrapper">
+    <div class="empty-card">
+      <div class="empty-icon">]]>👤<![CDATA[</div>
+      <h3>Profile not found</h3>
+      <p>Your patient profile is not created yet.</p>
+      <p>Please complete registration to book appointments.</p>
+    </div>
   </div>
+
+  <!-- ]]>🟡<![CDATA[ No appointments -->
+  <div ng-if="!c.data.noPatient && !c.data.hasAppointments" class="empty-wrapper">
+    <div class="empty-card">
+      <div class="empty-icon">]]>🗓<![CDATA[️</div>
+      <h3>No Appointments</h3>
+      <p>You don’t have any appointments yet.</p>
+      <p>Book an appointment to start your consultation.</p>
+    </div>
+  </div>
+
+  <!-- ]]>🟢<![CDATA[ Appointments exist -->
+  <div class="appointment-card"
+       ng-repeat="a in c.data.appointments track by a.sys_id">
+
+    <div class="info">
+      <b>Doctor: {{a.doctor}}</b><br>
+      <b>Specialization: {{a.specialist}}</b><br>
+      Appointment Date & Time:
+      <strong>{{a.dateDisplay}}</strong><br>
+
+      <span class="status"
+            ng-class="{
+              'status-upcoming': a.status == 'Scheduled' || a.status == 'Confirmed',
+              'status-completed': a.status == 'Completed',
+              'status-cancelled': a.status == 'Cancelled'
+            }">
+        {{a.status}}
+      </span>
+    </div>
 
     <div>
-    <button class="btn btn-primary btn-sm"
-            ng-click="c.viewAppointment(a)">
-      View
-    </button>
-   <button class="btn medical"
-        ng-click="c.viewMedical(a)">
-  Medical Records
-</button>
-</div>    
+      <button class="btn btn-primary btn-sm"
+              ng-click="c.viewAppointment(a)">
+        View
+      </button>
+
+      <button class="btn medical"
+              ng-click="c.viewMedical(a)">
+        Medical Records
+      </button>
+    </div>
+
   </div>
-  </div>]]></template>
+</div>
+]]></template>
     </sp_widget>
 </record_update>

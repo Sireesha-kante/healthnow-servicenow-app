@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>2</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">e7beb6cd83927210cf02faa6feaad3fc</sp_column>
+        <sp_widget display_value="Patient Dashboard">2ef34b0d83d27210cf02faa6feaad3a1</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-06 06:23:10</sys_created_on>
+        <sys_id>2d660f4183167210cf02faa6feaad34c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_instance_2d660f4183167210cf02faa6feaad34c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 06:23:10</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters/>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=2d660f4183167210cf02faa6feaad34c"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sp_instance_2d660f4183167210cf02faa6feaad34c</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance"><sp_instance action="INSERT_OR_UPDATE"><active>true</active><class_name/><color>default</color><css/><glyph/><id/><order>2</order><roles/><short_description/><size>md</size><sp_column display_value="1">e7beb6cd83927210cf02faa6feaad3fc</sp_column><sp_widget display_value="Patient Dashboard">2ef34b0d83d27210cf02faa6feaad3a1</sp_widget><sys_class_name>sp_instance</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-06 06:23:10</sys_created_on><sys_id>2d660f4183167210cf02faa6feaad34c</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_update_name>sp_instance_2d660f4183167210cf02faa6feaad34c</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-06 06:23:10</sys_updated_on><title/><url/><widget_parameters/></sp_instance><sys_translated_text action="delete_multiple" query="documentkey=2d660f4183167210cf02faa6feaad34c"/></record_update>]]></payload>
+        <payload_hash>875907515</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>214c0e22834eb610cf02faa6feaad3e5</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-06 06:23:10</sys_created_on>
+        <sys_id>2d660f4183167210cf02faa6feaad350</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b91f941560000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 06:23:10</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>29660f4104167210b39d74cc45fac84f</update_guid>
+        <update_guid_history>29660f4104167210b39d74cc45fac84f:875907515</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">c186cf4183167210cf02faa6feaad3ce</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-06 06:23:41</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>0630de583e27487c831e9610c5672cf1</sys_id>
+        <sys_metadata>2d660f4183167210cf02faa6feaad34c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sp_instance_2d660f4183167210cf02faa6feaad34c</sys_update_name>
+        <sys_update_version display_value="sp_instance_2d660f4183167210cf02faa6feaad34c">2d660f4183167210cf02faa6feaad350</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 06:23:41</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

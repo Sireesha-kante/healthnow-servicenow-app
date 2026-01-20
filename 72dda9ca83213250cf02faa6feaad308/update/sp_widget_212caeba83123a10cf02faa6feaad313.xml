@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($window) {
+  var c = this;
+
+  c.login = function() {
+    c.server.login(c.data.username, c.data.password)
+      .then(function(response) {
+
+        if (response.data.success) {
+          // ✅ Redirect to portal home page
+          $window.location.href = '?id=healthnow_appointment';
+        } else {
+          c.errorMsg = response.data.message;
+        }
+
+      });
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>login_hn</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>LoginHN</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  data.login = function(username, password) {
+
+    var result = {};
+    var loggedIn = gs.login(username, password);
+
+    if (loggedIn) {
+      result.success = true;
+    } else {
+      result.success = false;
+      result.message = "Invalid username or password";
+    }
+
+    return result;
+  };
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 14:58:20</sys_created_on>
+        <sys_id>212caeba83123a10cf02faa6feaad313</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>LoginHN</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sp_widget_212caeba83123a10cf02faa6feaad313</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 15:00:07</sys_updated_on>
+        <template><![CDATA[<div class="login-form">
+  <input type="text" ng-model="c.data.username" placeholder="Username" />
+  <input type="password" ng-model="c.data.password" placeholder="Password" />
+
+  <button class="btn btn-primary" ng-click="c.login()">
+    Login
+  </button>
+
+  <div class="text-danger" ng-if="c.errorMsg">
+    {{c.errorMsg}}
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="e5c635c283a13250cf02faa6feaad3c3" label="Medical History" max_length="40" name="x_1597707_healthno_medical_history" type="collection">
+        <element label="Lab Reports" max_length="40" name="lab_reports" type="user_image"/>
+        <element attributes="encode_utf8=false" label="Patient" max_length="32" name="patient" reference="x_1597707_healthno_patient" type="reference"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Medical Record Id" max_length="40" name="number" type="string"/>
+        <element label="Apppointment id" max_length="32" name="apppointment_id" reference="x_1597707_healthno_appointment" type="reference"/>
+        <element label="Prescription" max_length="40" name="prescription" type="user_image"/>
+        <index name="index">
+            <element name="apppointment_id"/>
+        </index>
+        <index name="index2">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>

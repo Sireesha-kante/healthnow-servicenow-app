@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="DELETE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[]</composition>
+        <da_relay_models/>
+        <data>[]</data>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events>9965b79853030110aab9ddeeff7b1240</dispatched_events>
+        <ext_controller_dep/>
+        <extends display_value="Technical dashboard template">2395ddb853772110784cddeeff7b1251</extends>
+        <extension_point/>
+        <form_factors>{}</form_factors>
+        <handled_events/>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{}</internal_event_mappings>
+        <layout/>
+        <macroponent_dependencies/>
+        <name>MY Dashboard (Doctor) default</name>
+        <output_prop_mapping/>
+        <props>[]</props>
+        <required_translations>[ ]</required_translations>
+        <root_component/>
+        <root_component_config/>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config>[]</state_persistence_config>
+        <state_properties>[]</state_properties>
+        <style_config>{}</style_config>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 08:28:08</sys_created_on>
+        <sys_id>e2461aa6838eb610cf02faa6feaad390</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>MY Dashboard (Doctor) default</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_ux_macroponent_e2461aa6838eb610cf02faa6feaad390</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 08:28:09</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="DELETE" query="documentkey=e2461aa6838eb610cf02faa6feaad390"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_ux_macroponent_e2461aa6838eb610cf02faa6feaad390</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent"><sys_ux_macroponent action="INSERT_OR_UPDATE"><associated_types/><bundles/><category>page</category><component_dependencies/><composition>[]</composition><da_relay_models/><data>[]</data><description/><disable_auto_reflow>false</disable_auto_reflow><dispatched_events>9965b79853030110aab9ddeeff7b1240</dispatched_events><ext_controller_dep/><extends display_value="Technical dashboard template">2395ddb853772110784cddeeff7b1251</extends><extension_point/><form_factors>{}</form_factors><handled_events/><interactions/><interfaces/><internal_event_mappings>{}</internal_event_mappings><layout/><macroponent_dependencies/><name>MY Dashboard (Doctor) default</name><output_prop_mapping/><props>[]</props><required_translations>[ ]</required_translations><root_component/><root_component_config/><root_component_definition/><schema_version>1.0.0</schema_version><state_persistence_config>[]</state_persistence_config><state_properties>[]</state_properties><style_config>{}</style_config><sys_class_name>sys_ux_macroponent</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-29 08:28:08</sys_created_on><sys_id>e2461aa6838eb610cf02faa6feaad390</sys_id><sys_mod_count>2</sys_mod_count><sys_name>MY Dashboard (Doctor) default</sys_name><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_update_name>sys_ux_macroponent_e2461aa6838eb610cf02faa6feaad390</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-29 08:28:09</sys_updated_on></sys_ux_macroponent><sys_translated_text action="delete_multiple" query="documentkey=e2461aa6838eb610cf02faa6feaad390"/></record_update>]]></payload>
+        <payload_hash>27415603</payload_hash>
+        <record_name>MY Dashboard (Doctor) default</record_name>
+        <reverted_from/>
+        <source>214c0e22834eb610cf02faa6feaad3e5</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 08:28:10</sys_created_on>
+        <sys_id>ba461aa6838eb610cf02faa6feaad32a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b6938d1f20000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 08:28:10</sys_updated_on>
+        <type>UX Macroponent Definition</type>
+        <update_guid>fa461aa6d58eb610f3eff0594990db29</update_guid>
+        <update_guid_history>fa461aa6d58eb610f3eff0594990db29:27415603,72461aa61a8eb6103a25e5fc66a4aaca:1247044355,2e461aa6bc8eb61085a3fdab99d04296:-846314015</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-29 08:32:13</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_macroponent">sys_ux_macroponent</sys_db_object>
+        <sys_id>b3e80cdb40ad4054a9ec85fdac223424</sys_id>
+        <sys_metadata>e2461aa6838eb610cf02faa6feaad390</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MY Dashboard (Doctor) default</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_ux_macroponent_e2461aa6838eb610cf02faa6feaad390</sys_update_name>
+        <sys_update_version display_value="sys_ux_macroponent_e2461aa6838eb610cf02faa6feaad390">ba461aa6838eb610cf02faa6feaad32a</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 08:32:13</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

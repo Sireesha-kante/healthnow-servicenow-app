@@ -2,7 +2,7 @@
     <par_dashboard_tab action="INSERT_OR_UPDATE">
         <active>true</active>
         <background_color/>
-        <dashboard display_value="Untitled">4587966a838eb610cf02faa6feaad323</dashboard>
+        <dashboard display_value="My Appointments">4587966a838eb610cf02faa6feaad323</dashboard>
         <name>New Tab 2</name>
         <order>0</order>
         <sys_class_name>par_dashboard_tab</sys_class_name>

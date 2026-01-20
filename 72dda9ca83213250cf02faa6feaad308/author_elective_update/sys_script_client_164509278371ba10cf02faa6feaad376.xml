@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field>time_slot</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>prevent booking duplicate</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+
+    if (isLoading)
+        return;
+
+    var doctor = g_form.getValue('doctor');
+    var date = g_form.getValue('appointment_date');
+    var slot = g_form.getValue(newValue);
+
+    if (!doctor || !date || !slot)
+        return;
+
+    var ga = new GlideAjax('HealthNowAppointmentUtils');
+    ga.addParam('sysparm_name', 'checkDoctorAvailability');
+    ga.addParam('sysparm_doctor', doctor);
+    ga.addParam('sysparm_date', date);
+    ga.addParam('sysparm_slot', slot);
+
+    ga.getXMLAnswer(function(answer) {
+        if (answer === 'false') {
+            g_form.clearValue('doctor');
+            g_form.showFieldMsg(
+                'doctor',
+                'Selected doctor is already booked for this date and time. Please choose another doctor.',
+                'error'
+            );
+        }
+    });
+}
+]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 18:55:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>164509278371ba10cf02faa6feaad376</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>prevent booking duplicate</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_script_client_164509278371ba10cf02faa6feaad376</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 19:04:43</sys_updated_on>
+        <table>x_1597707_healthno_appointment</table>
+        <type>onChange</type>
+        <ui_type>0</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_script_client_164509278371ba10cf02faa6feaad376</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description/&gt;&lt;field&gt;time_slot&lt;/field&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;prevent booking duplicate&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+
+    if (isLoading)
+        return;
+
+    var doctor = g_form.getValue('doctor');
+    var date = g_form.getValue('appointment_date');
+    var slot = g_form.getValue(newValue);
+
+    if (!doctor || !date || !slot)
+        return;
+
+    var ga = new GlideAjax('HealthNowAppointmentUtils');
+    ga.addParam('sysparm_name', 'checkDoctorAvailability');
+    ga.addParam('sysparm_doctor', doctor);
+    ga.addParam('sysparm_date', date);
+    ga.addParam('sysparm_slot', slot);
+
+    ga.getXMLAnswer(function(answer) {
+        if (answer === 'false') {
+            g_form.clearValue('doctor');
+            g_form.showFieldMsg(
+                'doctor',
+                'Selected doctor is already booked for this date and time. Please choose another doctor.',
+                'error'
+            );
+        }
+    });
+}
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-19 18:55:10&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;164509278371ba10cf02faa6feaad376&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;prevent booking duplicate&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="HealthNow" source="x_1597707_healthno"&gt;72dda9ca83213250cf02faa6feaad308&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="HealthNow"&gt;72dda9ca83213250cf02faa6feaad308&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_164509278371ba10cf02faa6feaad376&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-19 19:04:43&lt;/sys_updated_on&gt;&lt;table&gt;x_1597707_healthno_appointment&lt;/table&gt;&lt;type&gt;onChange&lt;/type&gt;&lt;ui_type&gt;0&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1865785655</payload_hash>
+        <record_name>prevent booking duplicate</record_name>
+        <reverted_from/>
+        <source>fffe698283613250cf02faa6feaad39c</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 19:04:43</sys_created_on>
+        <sys_id>3518cd6b8371ba10cf02faa6feaad303</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b380004650000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 19:04:43</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>7518cd6bd571ba1065b5b20d0cd08f02</update_guid>
+        <update_guid_history>7518cd6bd571ba1065b5b20d0cd08f02:-1865785655,d1b609a76771ba10a39a0274fdecb12c:-271393472,bde54967c871ba108d7315d25b25a4e9:119253348</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 19:35:04</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>0eedcbbb66b54c0d8db823389cea3201</sys_id>
+        <sys_metadata>164509278371ba10cf02faa6feaad376</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>prevent booking duplicate</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent display_value="Appointment">020368d283a57250cf02faa6feaad367</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_script_client_164509278371ba10cf02faa6feaad376</sys_update_name>
+        <sys_update_version display_value="sys_script_client_164509278371ba10cf02faa6feaad376">3518cd6b8371ba10cf02faa6feaad303</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 19:35:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

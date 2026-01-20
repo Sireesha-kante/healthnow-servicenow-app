@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="DELETE">
+        <cleared>false</cleared>
+        <disabled>true</disabled>
+        <field>doctor</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>ignore</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-15 19:01:55</sys_created_on>
+        <sys_id>1401a0d283793210cf02faa6feaad372</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>doctor</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_update_name>sys_ui_policy_action_1401a0d283793210cf02faa6feaad372</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 20:48:54</sys_updated_on>
+        <table>x_1597707_healthno_appointment</table>
+        <ui_policy display_value="hide doctor based on patient">d0d02c9283793210cf02faa6feaad333</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>true</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="DELETE" query="documentkey=1401a0d283793210cf02faa6feaad372"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</application>
+        <file_path/>
+        <instance_id>dfe9a5f0936cae94d9f6ddd548373cdd</instance_id>
+        <instance_name>dev309868</instance_name>
+        <name>sys_ui_policy_action_1401a0d283793210cf02faa6feaad372</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action"><sys_ui_policy_action action="INSERT_OR_UPDATE"><cleared>false</cleared><disabled>true</disabled><field>doctor</field><field_message/><field_message_type>none</field_message_type><mandatory>ignore</mandatory><sys_class_name>sys_ui_policy_action</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-15 19:01:55</sys_created_on><sys_id>1401a0d283793210cf02faa6feaad372</sys_id><sys_mod_count>2</sys_mod_count><sys_name>doctor</sys_name><sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package><sys_policy/><sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope><sys_update_name>sys_ui_policy_action_1401a0d283793210cf02faa6feaad372</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-19 20:48:54</sys_updated_on><table>x_1597707_healthno_appointment</table><ui_policy display_value="hide doctor based on patient">d0d02c9283793210cf02faa6feaad333</ui_policy><value/><value_action>ignore</value_action><visible>true</visible></sys_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=1401a0d283793210cf02faa6feaad372"/></record_update>]]></payload>
+        <payload_hash>294842854</payload_hash>
+        <record_name>doctor</record_name>
+        <reverted_from/>
+        <source>fffe698283613250cf02faa6feaad39c</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 20:48:54</sys_created_on>
+        <sys_id>fbef5de78335ba10cf02faa6feaad35f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b385f63700000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 20:48:54</sys_updated_on>
+        <type>UI Policy Action</type>
+        <update_guid>3fef5de76d35ba10a55f4b1c23dec55e</update_guid>
+        <update_guid_history>3fef5de76d35ba10a55f4b1c23dec55e:294842854,aeef15e72535ba100ef1e8fb9342da95:-1960713622,ad1124d2cb7932108ad1701c50948daa:-443300867</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 12:09:28</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_policy_action">sys_ui_policy_action</sys_db_object>
+        <sys_id>3d3cbec6b62c413896cf96bb3b398089</sys_id>
+        <sys_metadata>1401a0d283793210cf02faa6feaad372</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>doctor</sys_name>
+        <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
+        <sys_scope_delete display_value="">00c268246c1940818035c63cc3217db9</sys_scope_delete>
+        <sys_update_name>sys_ui_policy_action_1401a0d283793210cf02faa6feaad372</sys_update_name>
+        <sys_update_version display_value="sys_ui_policy_action_1401a0d283793210cf02faa6feaad372">fbef5de78335ba10cf02faa6feaad35f</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 12:09:28</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

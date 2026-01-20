@@ -14,46 +14,56 @@
         c.message = '';
         c.success = false;
 
-        $http.post('https://dev309868.service-now.com/api/x_1597707_healthno/patient_registration_api', c.user)
-            .then(function (res) {
+        $http.post(
+            'https://dev309868.service-now.com/api/x_1597707_healthno/patient_registration_api',
+            c.user
+        )
+        .then(function (res) {
 
-                console.log('API RESPONSE:', res);
+            console.log('API RESPONSE:', res);
 
-                if (res.data && res.data.result && res.data.result.success) {
+            if (res.data && res.data.result && res.data.result.success) {
 
-                    c.success = true;
-                    c.message = res.data.result.message || 'Registration successful';
+                c.success = true;
+                c.message = res.data.result.message || 'Registration successful';
 
-                    $timeout(function () {
-                        var loginUrl =
-                            '/login.do?sysparm_redirect_url=' +
-                            encodeURIComponent('/sp?id=home') +
-                            '&user_name=' +
-                            encodeURIComponent(c.user.email);
+                // ✅ Auto login + redirect to portal page
+                $timeout(function () {
 
-                        window.location.href = loginUrl;
-                    }, 1000);
+                    var loginUrl = '?id=healthnow_appointment';
+                        // '/login.do' +
+                        // '?user_name=' + encodeURIComponent(c.user.email) +
+                        // '&user_password=' + encodeURIComponent(c.user.password) +
+                        // '&sysparm_redirect=' +
+                        // encodeURIComponent('/sp?id=healthnow_appointment');
 
-                } else {
-                    c.success = false;
-                    c.message = 'Unexpected response from server';
-                }
-            })
-            .catch(function (err) {
-                console.error('API ERROR:', err);
+                    window.location.href = loginUrl;
+
+                }, 1000);
+
+            } else {
                 c.success = false;
+                c.message = 'Unexpected response from server';
+            }
+        })
+        .catch(function (err) {
+            console.error('API ERROR:', err);
+            c.success = false;
 
-                if (err.data && err.data.error && err.data.error.message) {
-                    c.message = err.data.error.message;
-                } else {
-                    c.message = 'Registration failed';
-                }
-            })
-            .finally(function () {
-                c.loading = false;
-            });
+            if (err.data && err.data.error && err.data.error.message) {
+                c.message = err.data.error.message;
+            } else {
+                c.message = 'Registration failed';
+            }
+        })
+        .finally(function () {
+            c.loading = false;
+        });
     };
 };
+
+
+
 ]]></client_script>
         <controller_as>c</controller_as>
         <css>.patient-register-container {&#13;
@@ -155,14 +165,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-06 06:50:19</sys_created_on>
         <sys_id>f77c8f4983167210cf02faa6feaad3c8</sys_id>
-        <sys_mod_count>16</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>Register</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_f77c8f4983167210cf02faa6feaad3c8</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-08 11:39:36</sys_updated_on>
+        <sys_updated_on>2026-01-18 16:50:01</sys_updated_on>
         <template><![CDATA[<div class="patient-register-container">
 
   <h2>Patient Registration</h2>

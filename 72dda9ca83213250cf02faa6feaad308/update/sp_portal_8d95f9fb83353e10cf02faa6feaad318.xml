@@ -14,7 +14,7 @@
         <inactive>false</inactive>
         <kb_knowledge_base/>
         <kb_knowledge_page/>
-        <login_page display_value="login">6995a144cb11120000f8d856634c9c25</login_page>
+        <login_page display_value="login_hn">81eca27e83123a10cf02faa6feaad378</login_page>
         <logo/>
         <notfound_page/>
         <quick_start_config/>
@@ -30,14 +30,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-12-20 17:02:17</sys_created_on>
         <sys_id>8d95f9fb83353e10cf02faa6feaad318</sys_id>
-        <sys_mod_count>8</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>Healthnow</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_portal_8d95f9fb83353e10cf02faa6feaad318</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-08 12:01:05</sys_updated_on>
+        <sys_updated_on>2026-01-11 15:03:05</sys_updated_on>
         <theme display_value="Stock">79315153cb33310000f8d856634c9c4b</theme>
         <title>Healthnow</title>
         <ts_index_group/>

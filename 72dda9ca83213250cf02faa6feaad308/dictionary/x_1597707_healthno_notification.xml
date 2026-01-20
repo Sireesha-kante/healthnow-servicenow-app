@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="e7609c4e83c2b210cf02faa6feaad3a3" label="Notification" max_length="40" name="x_1597707_healthno_notification" type="collection">
+        <element label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element label="Title" max_length="40" name="title" type="string"/>
+        <element label="isRead" max_length="40" name="isread" type="boolean"/>
+        <element label="Message" max_length="4000" name="message" type="string"/>
+        <element label="appointment" max_length="32" name="appointment" reference="x_1597707_healthno_appointment" type="reference"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Notification ID" max_length="40" name="number" type="string"/>
+        <index name="index">
+            <element name="appointment"/>
+        </index>
+        <index name="index2">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

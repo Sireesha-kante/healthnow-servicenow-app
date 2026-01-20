@@ -28,6 +28,22 @@
   color: #6b7280;
   font-style: italic;
 }
+.medical-image {
+  max-width: 420px;       
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+.patient-name {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
 </css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -72,7 +88,7 @@
 
     // 3️⃣ Get medical history for appointment
     var medGR = new GlideRecord('x_1597707_healthno_medical_history');
-    medGR.addQuery('apppointment_id', apptGR.sys_id);
+    medGR.addQuery('apppointment_id', apptGR.sys_id); // triple-p as per field
     medGR.query();
 
     while (medGR.next()) {
@@ -80,7 +96,11 @@
         sys_id: medGR.sys_id.toString(),
         number: medGR.number.toString(),
         created_on: medGR.sys_created_on.getDisplayValue(),
-        created_by: medGR.sys_created_by.toString()
+        created_by: medGR.sys_created_by.toString(),
+         patient: medGR.getDisplayValue('patient'),
+        // ✅ IMAGE FIELD attachment sys_ids
+        lab_report_id: medGR.getValue('lab_reports'),
+        prescription_id: medGR.getValue('prescription')
       });
     }
 
@@ -94,14 +114,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-11 11:06:53</sys_created_on>
         <sys_id>ee47b536839af610cf02faa6feaad34a</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>11</sys_mod_count>
         <sys_name>Medical History – Patient View</sys_name>
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
         <sys_update_name>sp_widget_ee47b536839af610cf02faa6feaad34a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-11 11:08:02</sys_updated_on>
+        <sys_updated_on>2026-01-11 16:02:30</sys_updated_on>
         <template><![CDATA[<h2 class="page-title">Medical History</h2>
 
 <div class="appointment-block"
@@ -123,17 +143,24 @@
     <h4>Medical Record {{r.number}}</h4>
     <small>Created: {{r.created_on}} by {{r.created_by}}</small>
 
+    <!-- ✅ Patient field -->
+    <p class="patient-name">
+      <strong>Patient:</strong> {{r.patient}}
+    </p>
+
     <h5>Lab Reports</h5>
-    <sp-attachment-list
-      table="'x_1597707_healthno_medical_history'"
-      sys-id="r.sys_id">
-    </sp-attachment-list>
+    <div ng-if="r.lab_report_id">
+      <img
+        ng-src="/sys_attachment.do?sys_id={{r.lab_report_id}}"
+        class="medical-image">
+    </div>
 
     <h5>Prescription</h5>
-    <sp-attachment-list
-      table="'x_1597707_healthno_medical_history'"
-      sys-id="r.sys_id">
-    </sp-attachment-list>
+    <div ng-if="r.prescription_id">
+      <img
+        ng-src="/sys_attachment.do?sys_id={{r.prescription_id}}"
+        class="medical-image">
+    </div>
 
   </div>
 

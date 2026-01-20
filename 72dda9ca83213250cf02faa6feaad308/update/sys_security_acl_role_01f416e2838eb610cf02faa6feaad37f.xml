@@ -9,7 +9,7 @@
         <sys_package display_value="HealthNow" source="x_1597707_healthno">72dda9ca83213250cf02faa6feaad308</sys_package>
         <sys_policy/>
         <sys_scope display_value="HealthNow">72dda9ca83213250cf02faa6feaad308</sys_scope>
-        <sys_security_acl display_value="">afe4d2e2838eb610cf02faa6feaad399</sys_security_acl>
+        <sys_security_acl display_value="x_1597707_healthno_appointment.doctor">afe4d2e2838eb610cf02faa6feaad399</sys_security_acl>
         <sys_update_name>sys_security_acl_role_01f416e2838eb610cf02faa6feaad37f</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2025-12-29 08:24:36</sys_updated_on>
